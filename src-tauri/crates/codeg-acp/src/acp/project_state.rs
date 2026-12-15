@@ -428,6 +428,7 @@ fn push_path(raw: &str, working_dir: Option<&Path>, out: &mut BTreeSet<PathBuf>)
         raw.to_string()
     };
     let raw = stripped.replace('/', std::path::MAIN_SEPARATOR_STR);
+    let raw = collapse_repeated_windows_drive(&raw);
     let path = Path::new(&raw);
     let absolute = if path.is_absolute() {
         path.to_path_buf()
@@ -437,6 +438,32 @@ fn push_path(raw: &str, working_dir: Option<&Path>, out: &mut BTreeSet<PathBuf>)
         path.to_path_buf()
     };
     out.insert(absolute);
+}
+
+// Some ACP agents report the same path as `D:\repo\file` in one tool field
+// and `D:\D:\repo\file` in another. Treat both spellings as one path.
+fn collapse_repeated_windows_drive(raw: &str) -> String {
+    let mut current = raw.to_string();
+    loop {
+        let bytes = current.as_bytes();
+        if bytes.len() >= 6
+            && bytes[0].is_ascii_alphabetic()
+            && bytes[1] == b':'
+            && bytes[2] == b'\\'
+        {
+            let rest = &current[3..];
+            let rest_bytes = rest.as_bytes();
+            if rest_bytes.len() >= 3
+                && rest_bytes[0].eq_ignore_ascii_case(&bytes[0])
+                && rest_bytes[1] == b':'
+                && rest_bytes[2] == b'\\'
+            {
+                current = rest.to_string();
+                continue;
+            }
+        }
+        return current;
+    }
 }
 
 fn one_line(text: &str) -> String {
@@ -524,6 +551,28 @@ mod tests {
         assert_eq!(
             out.into_iter().next().unwrap(),
             PathBuf::from(r"D:\Codex\codeg\src\lib.rs")
+        );
+    }
+
+    #[test]
+    fn repeated_windows_drive_prefix_collapses_to_one_file_change() {
+        let mut edit = call(ToolKind::Edit, ToolCallStatus::Completed);
+        edit.locations = Some(serde_json::json!([
+            {"path": r"D:\Codex\yuorbit-e2e\接力记录.txt"}
+        ]));
+        edit.input = Some(serde_json::json!({
+            "Path": r"D:\D:\Codex\yuorbit-e2e\接力记录.txt"
+        }));
+        let mut evidence = Vec::new();
+        collect_call_evidence(&edit, None, &mut evidence);
+        assert_eq!(evidence.len(), 1);
+        assert_eq!(
+            evidence[0].path.as_deref(),
+            Some(r"D:\Codex\yuorbit-e2e\接力记录.txt")
+        );
+        assert_eq!(
+            collapse_repeated_windows_drive(r"D:\E:\other"),
+            r"D:\E:\other"
         );
     }
 }
