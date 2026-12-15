@@ -9,7 +9,7 @@ import {
   useState,
 } from "react"
 import { useTranslations } from "next-intl"
-import { MoreHorizontal } from "lucide-react"
+import { MoreHorizontal, Plus } from "lucide-react"
 import { Reorder, motion, motionValue, type MotionValue } from "motion/react"
 import { toast } from "sonner"
 import { useAcpAgents } from "@/hooks/use-acp-agents"
@@ -72,6 +72,8 @@ interface AgentSelectorProps {
    * on its own container has to push that intent down here instead.
    */
   align?: "start" | "center"
+  /** Only render agents already connected/installed in the workbench. */
+  onlyConnected?: boolean
 }
 
 /** `parseFloat` for computed styles, with a 0 for `""` / `auto` / NaN. */
@@ -88,6 +90,7 @@ export function AgentSelector({
   onOpenAgentsSettings,
   disabled = false,
   align = "start",
+  onlyConnected = false,
 }: AgentSelectorProps) {
   const t = useTranslations("Folder.chat.agentSelector")
   const tSettings = useTranslations("AcpAgentSettings")
@@ -107,10 +110,17 @@ export function AgentSelector({
         (rank.get(a.agent_type) ?? last) - (rank.get(b.agent_type) ?? last)
     )
   }, [rawAgents, savedOrder])
-  const agents = useMemo<AcpAgentInfo[]>(
-    () => orderedAgents.filter((a) => a.enabled),
-    [orderedAgents]
-  )
+  const agents = useMemo<AcpAgentInfo[]>(() => {
+    const enabled = orderedAgents.filter((a) => a.enabled)
+    if (!onlyConnected) return enabled
+    return enabled.filter(
+      (a) =>
+        a.available &&
+        (Boolean(a.installed_version) ||
+          Boolean(a.model_provider_id) ||
+          a.distribution_type === "custom")
+    )
+  }, [onlyConnected, orderedAgents])
   const onSelectRef = useRef(onSelect)
   const onFallbackRef = useRef(onFallback)
   const onAgentsLoadedRef = useRef(onAgentsLoaded)
@@ -556,7 +566,7 @@ export function AgentSelector({
       ref={wrapperRef}
       data-slot="agent-selector"
       className={cn(
-        "@container flex min-w-0 flex-1 items-center",
+        "@container flex min-w-0 flex-1 items-center gap-1.5",
         align === "center" && "justify-center"
       )}
     >
@@ -784,6 +794,18 @@ export function AgentSelector({
           </Popover>
         ) : null}
       </Reorder.Group>
+      {onlyConnected && onOpenAgentsSettings ? (
+        <button
+          type="button"
+          data-slot="agent-add"
+          onClick={onOpenAgentsSettings}
+          title={t("openAgentsSettings")}
+          aria-label={t("openAgentsSettings")}
+          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/50 bg-muted/40 text-muted-foreground transition-all duration-150 hover:border-border hover:bg-accent hover:text-foreground active:scale-95"
+        >
+          <Plus className="h-3.5 w-3.5" />
+        </button>
+      ) : null}
     </div>
   )
 }

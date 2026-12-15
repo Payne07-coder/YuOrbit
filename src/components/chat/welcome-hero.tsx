@@ -102,23 +102,17 @@ const TIPS: TipDef[] = [
   { key: "workspaceBackground" },
 ]
 
-const highlightTitle = (chunks: ReactNode) => (
-  <span className="bg-gradient-to-br from-primary via-primary/85 to-chart-3 bg-clip-text text-transparent">
-    {chunks}
-  </span>
-)
-
 const highlightTip = (chunks: ReactNode) => (
   <span className="font-medium text-primary">{chunks}</span>
 )
 
 export function WelcomeHero() {
-  const t = useTranslations("Folder.chat.welcomePanel")
-
   return (
-    <h1 className="text-center text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-      {t.rich("greeting", { highlight: highlightTitle })}
-    </h1>
+    <div className="relative flex flex-col items-center justify-center py-2">
+      <h1 className="relative z-10 bg-gradient-to-b from-foreground via-foreground to-muted-foreground/75 bg-clip-text text-center text-4xl font-medium tracking-[-0.035em] leading-[1.08] text-transparent sm:text-[48px]">
+        Every mind in your orbit.
+      </h1>
+    </div>
   )
 }
 

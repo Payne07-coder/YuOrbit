@@ -836,6 +836,16 @@ pub struct SessionState {
     /// `last_assistant_text`.
     pub last_turn_progress: Option<DelegationProgress>,
 
+    /// The just-completed turn's durable project-handoff capture. Taken by the
+    /// lifecycle worker at `TurnComplete`; the unique `(turn_key, project)`
+    /// database index makes a lifecycle retry idempotent.
+    pub last_project_turn:
+        Option<crate::db::service::project_state_service::ProjectTurnCapture>,
+
+    /// Highest `project_state_turn.id` already delivered to this live connection,
+    /// allowing incremental cross-AI handoff cards without repeating unchanged turns.
+    pub last_project_turn_id: Option<i32>,
+
     /// The in-flight user prompt for the current turn, captured from
     /// `AcpEvent::UserMessage` and cleared on `TurnComplete` (alongside
     /// `live_message`). Carried on `to_snapshot()` so a client attaching
@@ -1144,6 +1154,8 @@ impl SessionState {
             last_assistant_text: None,
             last_turn_completed_at: None,
             last_turn_progress: None,
+            last_project_turn: None,
+            last_project_turn_id: None,
             pending_user_message: None,
             pending_user_message_started_at: None,
             turn_in_flight: false,
@@ -1725,6 +1737,7 @@ impl SessionState {
                 }
             }
             AcpEvent::TurnComplete { stop_reason, .. } => {
+                let turn_open = self.turn_in_flight || self.live_message.is_some();
                 // The fresh context continues the approving turn; one that
                 // ended without it kept the old query.
                 self.clear_context_restart_pending = false;
@@ -1795,7 +1808,7 @@ impl SessionState {
                 // does not wait for the agent, so its response can bring a
                 // second one). A repeat must not wipe the text the first one
                 // captured.
-                if self.turn_in_flight || self.live_message.is_some() {
+                if turn_open {
                     self.last_assistant_text = None;
                     self.last_turn_progress = self.turn_progress();
                     self.last_turn_completed_at = Some(Utc::now());
@@ -1826,6 +1839,31 @@ impl SessionState {
                     if !assembled.trim().is_empty() {
                         self.last_assistant_text = Some(assembled);
                     }
+                }
+                if turn_open {
+                    let completed_at = self.last_turn_completed_at.unwrap_or_else(Utc::now);
+                    let started_at = self
+                        .pending_user_message_started_at
+                        .or_else(|| self.live_message.as_ref().map(|live| live.started_at))
+                        .unwrap_or(completed_at);
+                    let turn_key = format!(
+                        "{}:{}",
+                        self.connection_id,
+                        self.turns_completed.saturating_add(1)
+                    );
+                    self.last_project_turn = Some(crate::acp::project_state::capture_turn(
+                        turn_key,
+                        self.conversation_id,
+                        self.external_id.clone(),
+                        &self.agent_type,
+                        self.working_dir.as_deref(),
+                        stop_reason,
+                        started_at,
+                        completed_at,
+                        self.pending_user_message.as_ref(),
+                        self.last_assistant_text.as_deref(),
+                        &self.active_tool_calls,
+                    ));
                 }
                 self.live_message = None;
                 self.active_tool_calls.clear();

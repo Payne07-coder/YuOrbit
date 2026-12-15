@@ -5,9 +5,9 @@ import { StatusBarTasks } from "@/components/layout/status-bar-tasks"
 import { StatusBarAlerts } from "@/components/layout/status-bar-alerts"
 import { StatusBarMcp } from "@/components/layout/status-bar-mcp"
 import { StatusBarComputer } from "@/components/layout/status-bar-computer"
-import { StatusBarUpdate } from "@/components/layout/status-bar-update"
 import { StatusBarWebService } from "@/components/layout/status-bar-web-service"
 import { CommandDropdown } from "@/components/layout/command-dropdown"
+import { StatusBarBackdrop } from "@/components/layout/status-bar-backdrop"
 import { StatusBarSrn } from "@/components/layout/status-bar-srn"
 import { StatusBarExtensions } from "@/components/extensions/status-bar-items"
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -24,7 +24,7 @@ export function StatusBar() {
     // clusters. The SRN entry is its ring or avatar alone here: a name would
     // crowd the stats out.
     return (
-      <div className="h-8 shrink-0 border-t border-border ws-chrome-border ws-surface-muted px-3 flex items-center justify-between text-xs text-muted-foreground">
+      <div className="mx-2 mb-1.5 h-8 shrink-0 rounded-xl border border-border/75 ws-chrome-border bg-card/85 px-3 flex items-center justify-between text-xs text-muted-foreground shadow-sm">
         <div className="flex min-w-0 items-center gap-3">
           <StatusBarSrn compact />
           <StatusBarStats />
@@ -33,7 +33,7 @@ export function StatusBar() {
           {/* Extensions' items lead the right cluster, so the built-in ones
               keep the edge. Nothing while extensions are off. */}
           <StatusBarExtensions compact />
-          <StatusBarUpdate />
+          <StatusBarBackdrop compact />
           <CommandDropdown />
           {/* Narrow is a viewport width, not a browser: a desktop window
               shrunk below the breakpoint must still say the web service is
@@ -47,7 +47,7 @@ export function StatusBar() {
   }
 
   return (
-    <div className="h-8 shrink-0 border-t border-border ws-chrome-border ws-surface-muted ps-2 pe-4 flex items-center justify-between text-xs text-muted-foreground">
+    <div className="mx-2.5 mb-2 h-8 shrink-0 rounded-xl border border-border/75 ws-chrome-border bg-card/85 ps-2.5 pe-3.5 flex items-center justify-between text-xs text-muted-foreground shadow-sm">
       {/* The branch selector, context-window circle and agent connection status
           moved to the below-composer folder/branch row; the left side now
           carries the SRN account entry (the window's bottom-left corner) —
@@ -82,8 +82,9 @@ export function StatusBar() {
         {/* Extensions' items (plan deltas D53): left of the built-in right
             items, which keep the edge. Nothing while extensions are off. */}
         <StatusBarExtensions />
-        <StatusBarUpdate />
         <StatusBarTasks />
+        {/* Quick switcher for YuOrbit's 3 built-in ambient backdrops. */}
+        <StatusBarBackdrop />
         {/* Command launcher (moved from the aux "session details" tab), taking
             the slot the old static branch label (StatusBarSessionInfo) held. */}
         <CommandDropdown />

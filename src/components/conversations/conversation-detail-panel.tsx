@@ -69,6 +69,7 @@ import {
 } from "@/components/message/goal-control-context"
 import { useAdvertisedGoalActions } from "@/hooks/use-goal-actions"
 import { ConversationShell } from "@/components/chat/conversation-shell"
+import { YuOrbitAmbientBackdrop } from "@/components/layout/yuorbit-ambient-backdrop"
 import { SessionConfigStaleBanner } from "@/components/chat/session-config-stale-banner"
 import { PiProjectTrustBanner } from "@/components/chat/pi-project-trust-banner"
 import { FeedbackNotesDisplay } from "@/components/chat/feedback-notes-display"
@@ -78,7 +79,7 @@ import { useFeedbackEnabled } from "@/hooks/use-feedback-enabled"
 import { useSessionFeedback } from "@/hooks/use-session-feedback"
 import { AgentSelector } from "@/components/chat/agent-selector"
 import { ChatInput } from "@/components/chat/chat-input"
-import { WelcomeHero, WelcomeTip } from "@/components/chat/welcome-hero"
+import { WelcomeHero } from "@/components/chat/welcome-hero"
 import { QuickActions } from "@/components/chat/quick-actions"
 import type { ComposerInjectContent } from "@/components/chat/message-input"
 import { TileScrollContainer } from "@/components/conversations/tile-scroll-container"
@@ -3143,6 +3144,7 @@ const ConversationTabView = memo(function ConversationTabView({
   return (
     <ConversationShell
       resizableWidth
+      ambientIntensity={isWelcomeMode ? "hero" : "subtle"}
       getSentHistory={getSentHistory}
       topBanner={
         <>
@@ -3262,7 +3264,7 @@ const ConversationTabView = memo(function ConversationTabView({
         >
           <div className="flex min-h-full flex-col">
             <div className="flex-1" />
-            <div className="mx-auto flex w-full chat-content-w shrink-0 flex-col gap-6 px-4 py-4">
+            <div className="mx-auto flex w-full chat-content-w shrink-0 flex-col gap-8 px-4 py-8">
               <WelcomeHero />
               <QuickActions
                 onSelect={handleQuickAction}
@@ -3274,6 +3276,7 @@ const ConversationTabView = memo(function ConversationTabView({
                   // how much room it has), so the centring lives inside it now
                   // — the `justify-center` above only centres a full-width box.
                   align="center"
+                  onlyConnected
                   defaultAgentType={selectedAgent}
                   onSelect={handleAgentSelect}
                   onFallback={handleAgentFallback}
@@ -3349,15 +3352,13 @@ const ConversationTabView = memo(function ConversationTabView({
               />
             </div>
             <div className="flex-1" />
-            <div className="mx-auto w-full chat-content-w shrink-0 px-4 pb-6">
-              <WelcomeTip />
-            </div>
           </div>
         </ScrollArea>
       ) : showDraftHeader ? (
         <div className="flex h-full min-h-0 flex-col">
           <div className="px-4 pt-3 pb-2">
             <AgentSelector
+              onlyConnected
               defaultAgentType={selectedAgent}
               onSelect={handleAgentSelect}
               onFallback={handleAgentFallback}
@@ -4073,7 +4074,8 @@ export function ConversationDetailPanel() {
               {/* The selected folder has nothing open: every shell above is
                   hidden, other folders' live tabs included. */}
               {tabsFollowFolder && visibleTabs.length === 0 && (
-                <div className="absolute inset-0">
+                <div className="absolute inset-0 isolate overflow-hidden">
+                  <YuOrbitAmbientBackdrop intensity="hero" />
                   <FolderTabsEmptyState />
                 </div>
               )}

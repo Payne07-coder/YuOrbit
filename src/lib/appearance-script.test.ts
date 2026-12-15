@@ -9,6 +9,7 @@ import {
   STORAGE_KEY_CUSTOM_THEME,
   STORAGE_KEY_CUSTOM_THEME_ENABLED,
   STORAGE_KEY_THEME_COLOR,
+  STORAGE_KEY_YUORBIT_BACKDROP,
   STORAGE_KEY_ZOOM_LEVEL,
 } from "./appearance-script"
 import { CUSTOM_CSS_ELEMENT_ID } from "./custom-style"
@@ -33,6 +34,7 @@ function resetDocument() {
   const root = document.documentElement
   root.removeAttribute("style")
   root.removeAttribute("data-theme")
+  root.removeAttribute("data-yuorbit-backdrop")
   root.removeAttribute("data-workspace-bg")
   root.removeAttribute("data-chat-animations")
   root.classList.remove("dark")
@@ -334,4 +336,31 @@ describe("APPEARANCE_INIT_SCRIPT — chat area", () => {
       expect(chatWidth()).toBe("")
     }
   )
+})
+
+describe("APPEARANCE_INIT_SCRIPT — yuorbit backdrop", () => {
+  it("defaults data-yuorbit-backdrop to orbit and restores stored presets", () => {
+    runInitScript()
+    expect(
+      document.documentElement.getAttribute("data-yuorbit-backdrop")
+    ).toBe("orbit")
+
+    localStorage.setItem(STORAGE_KEY_YUORBIT_BACKDROP, "grid")
+    runInitScript()
+    expect(
+      document.documentElement.getAttribute("data-yuorbit-backdrop")
+    ).toBe("grid")
+
+    localStorage.setItem(STORAGE_KEY_YUORBIT_BACKDROP, "aurora")
+    runInitScript()
+    expect(
+      document.documentElement.getAttribute("data-yuorbit-backdrop")
+    ).toBe("aurora")
+
+    localStorage.setItem(STORAGE_KEY_YUORBIT_BACKDROP, "invalid")
+    runInitScript()
+    expect(
+      document.documentElement.getAttribute("data-yuorbit-backdrop")
+    ).toBe("orbit")
+  })
 })

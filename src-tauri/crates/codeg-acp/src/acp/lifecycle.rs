@@ -34,7 +34,7 @@ use crate::acp::types::TurnCompletionOrigin;
 use crate::acp::types::{AcpEvent, ConnectionStatus, EventEnvelope};
 use crate::db::entities::conversation::ConversationStatus;
 use crate::db::error::DbError;
-use crate::db::service::{conversation_service, tool_approval_service};
+use crate::db::service::{conversation_service, project_state_service, tool_approval_service};
 use crate::logging::throttle::{LagLogThrottle, LAG_LOG_WINDOW};
 use crate::acp::emit::emit_with_state;
 use crate::web::event_bridge::EventEmitter;
@@ -432,7 +432,7 @@ pub async fn handle_event(
             else {
                 return Ok(());
             };
-            let (conversation_id, last_text, claimed) = {
+            let (conversation_id, last_text, claimed, project_turn) = {
                 let mut snap = state_arc.write().await;
                 // Re-entrant for this worker: a retry of this same envelope
                 // claims again and goes on. Only a CLI run's fallback that
@@ -442,6 +442,7 @@ pub async fn handle_event(
                     snap.conversation_id,
                     snap.last_assistant_text.clone(),
                     claimed,
+                    snap.last_project_turn.clone(),
                 )
             };
             // No conversation row bound (defensive — should never happen in
@@ -450,6 +451,16 @@ pub async fn handle_event(
             let Some(cid) = conversation_id else {
                 return Ok(());
             };
+            if let Some(turn) = project_turn.as_ref() {
+                if let Err(error) = project_state_service::record_turn(db_conn, turn).await {
+                    tracing::warn!(
+                        target: "codeg_lib::acp::lifecycle",
+                        connection_id = %envelope.connection_id,
+                        conversation_id = cid,
+                        "[project-state] failed to record completed turn: {error}"
+                    );
+                }
+            }
             if !live {
                 if claimed {
                     write_dropped_turn_status(db_conn, &state_arc, &emitter, cid, stop_reason)

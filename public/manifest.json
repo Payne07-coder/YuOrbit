@@ -1,7 +1,7 @@
 {
-  "name": "codeg",
-  "short_name": "codeg",
-  "description": "AI Coding Agent Conversation Manager",
+  "name": "YuOrbit",
+  "short_name": "YuOrbit",
+  "description": "YuOrbit — Multi-Agent AI Collaborative Workbench",
   "id": "/",
   "start_url": "/",
   "scope": "/",

@@ -2441,7 +2441,7 @@ export function MessageInput({
         className={cn(
           "block",
           folderBranchPickerAttached &&
-            "overflow-hidden rounded-xl transition-colors",
+            "overflow-hidden rounded-[22px] transition-colors",
           folderBranchPickerAttached &&
             showDragActive &&
             "ring-1 ring-primary/40"
@@ -2465,7 +2465,7 @@ export function MessageInput({
                 // vanishes over a workspace background image); it adapts per theme
                 // (dark ink in light mode, light ink in dark) and stays legible.
                 // Focus still swaps to `border-ring` below.
-                "codeg-composer-chrome @container relative flex flex-col rounded-xl border border-foreground/20 bg-transparent transition-colors",
+                "codeg-composer-chrome @container relative flex flex-col rounded-[22px] border border-foreground/20 bg-transparent transition-all duration-200",
                 boxMinHeight,
                 // Standard focus ring — always shown when the composer is
                 // focused (the plain default input style). `bg-background

@@ -685,7 +685,7 @@ const WRITE_REFUSALS: Record<
   conflict: ["conflict", "The file changed since that revision; read it again"],
   readonly: ["invalidState", "The file is read-only"],
   loading: ["invalidState", "The file is being reloaded; read it again"],
-  unloaded: ["invalidState", "Codeg could not read the file"],
+  unloaded: ["invalidState", "YuOrbit could not read the file"],
   missing: ["notFound", "The file is no longer open in this view"],
 }
 
@@ -740,7 +740,7 @@ export async function answerFileViewerCall(
       throw extError("notFound", "The file is no longer open in this view")
     }
     if (!buffer.loaded) {
-      throw extError("invalidState", "Codeg could not read the file")
+      throw extError("invalidState", "YuOrbit could not read the file")
     }
     return {
       path,
@@ -778,7 +778,7 @@ export async function answerFileViewerCall(
       if (!saved) {
         throw extError(
           "unavailable",
-          "The text is in the editor, but Codeg could not save the file"
+          "The text is in the editor, but YuOrbit could not save the file"
         )
       }
     }

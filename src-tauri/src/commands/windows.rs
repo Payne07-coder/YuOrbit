@@ -1826,7 +1826,7 @@ pub async fn open_pet_window(
 
     let url = WebviewUrl::App(format!("pet?petId={pet_id}").into());
     let mut builder = WebviewWindowBuilder::new(&app, PET_WINDOW_LABEL, url)
-        .title("codeg pet")
+        .title("YuOrbit pet")
         .inner_size(pet_w, pet_h)
         .min_inner_size(PET_BASE_WIDTH * 0.5, PET_BASE_HEIGHT * 0.5)
         .max_inner_size(PET_BASE_WIDTH * 3.0, PET_BASE_HEIGHT * 3.0)
@@ -2204,7 +2204,7 @@ fn open_pet_panel_window(app: &AppHandle) -> Result<(), AppCommandError> {
 
     let url = WebviewUrl::App("pet-panel".into());
     let builder = WebviewWindowBuilder::new(app, PET_PANEL_LABEL, url)
-        .title("codeg sessions")
+        .title("YuOrbit sessions")
         .inner_size(PET_PANEL_WIDTH, PET_PANEL_DEFAULT_HEIGHT)
         .position(panel_x, panel_y)
         .resizable(false)
@@ -2894,61 +2894,61 @@ fn tray_labels_for(locale: crate::models::system::AppLocale) -> TrayLabels {
     match locale {
         AppLocale::ZhCn => TrayLabels {
             show_workspace: "显示工作台",
-            quit: "退出 Codeg",
+            quit: "退出 YuOrbit",
             recent: "最近的助手",
             settings: "设置…",
         },
         AppLocale::ZhTw => TrayLabels {
             show_workspace: "顯示工作臺",
-            quit: "退出 Codeg",
+            quit: "退出 YuOrbit",
             recent: "最近的助手",
             settings: "設定…",
         },
         AppLocale::Ja => TrayLabels {
             show_workspace: "ワークスペースを表示",
-            quit: "Codeg を終了",
+            quit: "YuOrbit を終了",
             recent: "最近のアシスタント",
             settings: "設定…",
         },
         AppLocale::Ko => TrayLabels {
             show_workspace: "워크스페이스 표시",
-            quit: "Codeg 종료",
+            quit: "YuOrbit 종료",
             recent: "최근 어시스턴트",
             settings: "설정…",
         },
         AppLocale::Es => TrayLabels {
             show_workspace: "Mostrar el área de trabajo",
-            quit: "Salir de Codeg",
+            quit: "Salir de YuOrbit",
             recent: "Asistentes recientes",
             settings: "Ajustes…",
         },
         AppLocale::De => TrayLabels {
             show_workspace: "Arbeitsbereich anzeigen",
-            quit: "Codeg beenden",
+            quit: "YuOrbit beenden",
             recent: "Letzte Assistenten",
             settings: "Einstellungen…",
         },
         AppLocale::Fr => TrayLabels {
             show_workspace: "Afficher l'espace de travail",
-            quit: "Quitter Codeg",
+            quit: "Quitter YuOrbit",
             recent: "Assistants récents",
             settings: "Réglages…",
         },
         AppLocale::Pt => TrayLabels {
             show_workspace: "Mostrar área de trabalho",
-            quit: "Sair do Codeg",
+            quit: "Sair do YuOrbit",
             recent: "Assistentes recentes",
             settings: "Configurações…",
         },
         AppLocale::Ar => TrayLabels {
             show_workspace: "إظهار مساحة العمل",
-            quit: "إنهاء Codeg",
+            quit: "إنهاء YuOrbit",
             recent: "المساعدون الأخيرون",
             settings: "الإعدادات…",
         },
         AppLocale::En => TrayLabels {
             show_workspace: "Show Workspace",
-            quit: "Quit Codeg",
+            quit: "Quit YuOrbit",
             recent: "Recent assistants",
             settings: "Settings…",
         },
@@ -2975,7 +2975,7 @@ pub fn install_tray_icon(
     let menu = build_tray_menu(app, locale, bots.as_deref())?;
 
     let mut builder = TrayIconBuilder::with_id(TRAY_ICON_ID)
-        .tooltip("Codeg")
+        .tooltip("YuOrbit")
         .menu(&menu)
         // `false` is required for `on_tray_icon_event::Click` to fire on
         // every platform we ship: the default `true` causes the OS to
@@ -3275,8 +3275,8 @@ pub fn set_tray_count(app: &RetainedAppHandle, count: u32) {
             tracing::warn!("[Tray] title not set: {e}");
         }
         let tooltip = match count {
-            0 => "Codeg".to_string(),
-            n => format!("Codeg ({n})"),
+            0 => "YuOrbit".to_string(),
+            n => format!("YuOrbit ({n})"),
         };
         if let Err(e) = tray.set_tooltip(Some(tooltip)) {
             tracing::warn!("[Tray] tooltip not set: {e}");

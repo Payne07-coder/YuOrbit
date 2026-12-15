@@ -902,3 +902,42 @@ describe("AgentSelector drag to reorder", () => {
     expect(rowOrder(container)).toEqual(["claude_code", "codex", "cline"])
   })
 })
+
+describe("AgentSelector onlyConnected", () => {
+  it("filters out uninstalled built-in agents and shows + button to open settings", () => {
+    mockUseAcpAgents.mockReturnValue({
+      agents: [
+        agent("codex", { installed_version: "0.172.0" }),
+        agent("gemini", { installed_version: null }),
+        agent("openclaw", {
+          installed_version: null,
+          model_provider_id: "deepseek-official",
+        }),
+        agent("custom_agent" as AgentType, {
+          installed_version: null,
+          distribution_type: "custom",
+        }),
+      ],
+      fresh: true,
+      refresh: async () => {},
+    })
+    const onOpenSettings = vi.fn()
+    const { container } = renderWithIntl(
+      <AgentSelector
+        onlyConnected
+        defaultAgentType="codex"
+        onSelect={vi.fn()}
+        onFallback={vi.fn()}
+        onOpenAgentsSettings={onOpenSettings}
+      />
+    )
+
+    expect(rowOrder(container)).toEqual(["codex", "openclaw", "custom_agent"])
+    const addBtn = container.querySelector(
+      '[data-slot="agent-add"]'
+    ) as HTMLButtonElement
+    expect(addBtn).toBeInTheDocument()
+    fireEvent.click(addBtn)
+    expect(onOpenSettings).toHaveBeenCalledTimes(1)
+  })
+})

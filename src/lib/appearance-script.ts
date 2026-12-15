@@ -14,6 +14,7 @@ import { THEME_COLOR_DARK, THEME_COLOR_LIGHT } from "./theme-color"
  */
 export const STORAGE_KEY_THEME_COLOR = "codeg-theme-color"
 export const STORAGE_KEY_ZOOM_LEVEL = "codeg-zoom-level"
+export const STORAGE_KEY_YUORBIT_BACKDROP = "yuorbit-backdrop-preset"
 
 // 新会话欢迎页「模式选择区域」（代码开发 / 日常办公 快捷卡片）是否显示。
 // 缺省即回退为开启（保持历史行为）；仅在欢迎态客户端渲染，无需预水合。
@@ -137,12 +138,35 @@ export const EXTENSION_THEME_VALUE_MAX_LEN = 64
 const SCRIPT = `
 (function() {
   try {
-    var VALID_COLORS = ["neutral","zinc","slate","stone","gray","red","rose","orange","green","blue","yellow","violet"];
+    var VALID_COLORS = ["yuorbit","neutral","zinc","slate","stone","gray","red","rose","orange","green","blue","yellow","violet"];
     var VALID_ZOOMS = [80, 90, 100, 110, 125, 150, 175, 200, 250, 300];
 
+    // 一次性旧版默认外观迁移：把旧版 neutral / inter 升级为 YuOrbit 默认视觉体系，
+    // 并默认折叠首页欢迎页快捷卡片；之后完全尊重用户后续的手动调整。
+    if (localStorage.getItem("yuorbit-ui-v2-migrated") !== "1") {
+      var prevColor = localStorage.getItem("${STORAGE_KEY_THEME_COLOR}");
+      if (!prevColor || prevColor === "neutral") {
+        localStorage.setItem("${STORAGE_KEY_THEME_COLOR}", "yuorbit");
+      }
+      var prevFont = localStorage.getItem("${STORAGE_KEY_UI_FONT}");
+      if (!prevFont || prevFont === "inter") {
+        localStorage.setItem("${STORAGE_KEY_UI_FONT}", "geist");
+        localStorage.removeItem("${STORAGE_KEY_UI_FONT_STACK}");
+      }
+      if (localStorage.getItem("${STORAGE_KEY_WELCOME_QUICK_ACTIONS}") === null) {
+        localStorage.setItem("${STORAGE_KEY_WELCOME_QUICK_ACTIONS}", "0");
+      }
+      localStorage.setItem("yuorbit-ui-v2-migrated", "1");
+    }
+
     var storedColor = localStorage.getItem("${STORAGE_KEY_THEME_COLOR}");
-    var color = VALID_COLORS.indexOf(storedColor) >= 0 ? storedColor : "neutral";
+    var color = VALID_COLORS.indexOf(storedColor) >= 0 ? storedColor : "yuorbit";
     document.documentElement.setAttribute("data-theme", color);
+
+    var VALID_BACKDROPS = ["orbit","grid","aurora"];
+    var storedBackdrop = localStorage.getItem("${STORAGE_KEY_YUORBIT_BACKDROP}");
+    var backdrop = VALID_BACKDROPS.indexOf(storedBackdrop) >= 0 ? storedBackdrop : "orbit";
+    document.documentElement.setAttribute("data-yuorbit-backdrop", backdrop);
 
     var storedZoom = parseInt(localStorage.getItem("${STORAGE_KEY_ZOOM_LEVEL}") || "", 10);
     var zoom = VALID_ZOOMS.indexOf(storedZoom) >= 0 ? storedZoom : 100;
@@ -193,7 +217,7 @@ const SCRIPT = `
       document.documentElement.classList.add("dark");
       document.documentElement.style.colorScheme = "dark";
       // 直接设置背景色，比等待 CSS 类匹配更快，覆盖"系统浅色 + 应用深色"场景
-      document.documentElement.style.backgroundColor = "#09090b";
+      document.documentElement.style.backgroundColor = "#0b0c0e";
     } else {
       document.documentElement.style.colorScheme = "light";
       document.documentElement.style.backgroundColor = "";

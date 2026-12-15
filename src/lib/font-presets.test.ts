@@ -65,8 +65,8 @@ describe("defaults", () => {
     }
   })
 
-  it("default UI font is Inter (bundled sans-serif)", () => {
-    expect(DEFAULT_UI_FONT_ID).toBe("inter")
+  it("default UI font is Geist (bundled sans-serif)", () => {
+    expect(DEFAULT_UI_FONT_ID).toBe("geist")
     expect(FONT_BY_ID[DEFAULT_UI_FONT_ID].category).toBe("sans")
     expect(FONT_BY_ID[DEFAULT_UI_FONT_ID].source).toBe("bundled")
   })

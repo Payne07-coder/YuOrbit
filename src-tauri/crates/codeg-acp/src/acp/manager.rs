@@ -33,7 +33,7 @@ use crate::acp::types::{
     ForkResultInfo, PermissionAnswerOrigin, PromptCapabilitiesInfo, PromptInputBlock,
 };
 use crate::db::entities::conversation::{self, ConversationKind, ConversationStatus};
-use crate::db::service::conversation_service;
+use crate::db::service::{conversation_service, project_state_service};
 use crate::db::AppDatabase;
 use crate::models::agent::AgentType;
 use crate::acp::emit::{emit_with_state, emit_with_state_gated};
@@ -2228,7 +2228,7 @@ impl ConnectionManager {
         conversation_id: Option<i32>,
         delegation: Option<crate::acp::delegation::spawner::DelegationLink>,
         client_message_id: Option<String>,
-        internal_suffix: Vec<PromptInputBlock>,
+        mut internal_suffix: Vec<PromptInputBlock>,
         reply_token: Option<String>,
         receipt: Option<crate::acp::prompt_receipt::PromptReceipt>,
         // An edited message's rewind, done in the same step as its admission
@@ -3000,6 +3000,40 @@ impl ConnectionManager {
             } else {
                 None
             };
+
+        // Deliver the latest host-observed project card when a connection opens
+        // OR when a different session has recorded newer project turns since
+        // this connection last saw one (enabling bidirectional A -> B -> A handoff
+        // without re-injecting unchanged turns on consecutive same-AI prompts).
+        if delegation.is_none() {
+            if let Some(workspace) = launch_dir.as_deref() {
+                let last_seen = state_arc.read().await.last_project_turn_id;
+                match project_state_service::project_card_if_newer(
+                    &db.conn,
+                    workspace,
+                    conversation_id_for_status,
+                    last_seen,
+                )
+                .await
+                {
+                    Ok(Some(update)) => {
+                        internal_suffix.push(PromptInputBlock::Text { text: update.card });
+                        state_arc.write().await.last_project_turn_id =
+                            Some(update.latest_turn_id);
+                    }
+                    Ok(None) => {
+                        if last_seen.is_none() {
+                            state_arc.write().await.last_project_turn_id = Some(0);
+                        }
+                    }
+                    Err(error) => tracing::warn!(
+                        target: "codeg_lib::acp::manager",
+                        connection_id = %conn_id,
+                        "[project-state] failed to load card: {error}"
+                    ),
+                }
+            }
+        }
 
         // We hold `_prompt_guard` here, so call the lock-free inner helper —
         // re-entering `send_prompt` would try to acquire the same mutex and

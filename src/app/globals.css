@@ -15,12 +15,12 @@
 @source "../../node_modules/@json-render/shadcn/dist";
 
 :root {
-  /* 默认界面字体 = Inter（与 DEFAULT_UI_FONT_ID = "inter" 一致，须等于
-     font-presets.ts 的 resolveFontStack("inter", "", "sans")，否则首屏到水合会闪字），
+  /* 默认界面字体 = Geist（与 DEFAULT_UI_FONT_ID = "geist" 一致，须等于
+     font-presets.ts 的 resolveFontStack("geist", "", "sans")，否则首屏到水合会闪字），
      运行时由 AppearanceProvider 覆盖 --font-sans。会话消息区等普通文本均跟随 --font-sans；
      --font-mono 不在此自定义，由 Tailwind 默认等宽栈兜底（与代码编辑器字体相互独立）。 */
   --font-sans:
-    "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
   font-family: var(--font-sans);
@@ -954,6 +954,74 @@
   --sidebar-ring: oklch(0.541 0.281 293.009);
 }
 
+/* ---------- yuorbit (Cool Porcelain Light + Apple Obsidian Titanium Dark) ---------- */
+[data-theme="yuorbit"] {
+  --background: oklch(0.976 0.008 248);
+  --foreground: oklch(0.195 0.028 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.195 0.028 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.195 0.028 258);
+  --primary: oklch(0.565 0.145 242);
+  --primary-foreground: oklch(0.99 0.003 248);
+  --secondary: oklch(0.942 0.012 248);
+  --secondary-foreground: oklch(0.22 0.026 258);
+  --muted: oklch(0.946 0.011 248);
+  --muted-foreground: oklch(0.49 0.024 252);
+  --accent: oklch(0.928 0.016 248);
+  --accent-foreground: oklch(0.22 0.026 258);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.905 0.012 248);
+  --input: oklch(0.905 0.012 248);
+  --ring: oklch(0.565 0.145 242);
+  --chart-1: oklch(0.565 0.145 242);
+  --chart-2: oklch(0.6 0.118 200);
+  --chart-3: oklch(0.48 0.12 258);
+  --chart-4: oklch(0.65 0.12 220);
+  --chart-5: oklch(0.54 0.11 275);
+  --sidebar: oklch(0.986 0.005 248);
+  --sidebar-foreground: oklch(0.195 0.028 258);
+  --sidebar-primary: oklch(0.565 0.145 242);
+  --sidebar-primary-foreground: oklch(0.99 0.003 248);
+  --sidebar-accent: oklch(0.935 0.014 248);
+  --sidebar-accent-foreground: oklch(0.22 0.026 258);
+  --sidebar-border: oklch(0.905 0.012 248);
+  --sidebar-ring: oklch(0.565 0.145 242);
+}
+[data-theme="yuorbit"].dark {
+  --background: oklch(0.148 0.004 260);
+  --foreground: oklch(0.962 0.005 260);
+  --card: oklch(0.196 0.006 260);
+  --card-foreground: oklch(0.962 0.005 260);
+  --popover: oklch(0.21 0.006 260);
+  --popover-foreground: oklch(0.962 0.005 260);
+  --primary: oklch(0.718 0.125 258);
+  --primary-foreground: oklch(0.15 0.012 260);
+  --secondary: oklch(0.232 0.007 260);
+  --secondary-foreground: oklch(0.94 0.005 260);
+  --muted: oklch(0.222 0.006 260);
+  --muted-foreground: oklch(0.68 0.012 260);
+  --accent: oklch(0.248 0.01 258);
+  --accent-foreground: oklch(0.962 0.005 260);
+  --destructive: oklch(0.69 0.19 25);
+  --border: oklch(1 0 0 / 8.5%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.718 0.125 258 / 60%);
+  --chart-1: oklch(0.718 0.125 258);
+  --chart-2: oklch(0.76 0.1 225);
+  --chart-3: oklch(0.68 0.08 265);
+  --chart-4: oklch(0.74 0.09 205);
+  --chart-5: oklch(0.66 0.11 285);
+  --sidebar: oklch(0.172 0.005 260);
+  --sidebar-foreground: oklch(0.95 0.005 260);
+  --sidebar-primary: oklch(0.718 0.125 258);
+  --sidebar-primary-foreground: oklch(0.15 0.012 260);
+  --sidebar-accent: oklch(0.24 0.008 260);
+  --sidebar-accent-foreground: oklch(0.962 0.005 260);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.718 0.125 258 / 60%);
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]):not(.light) {
     --background: oklch(0.145 0 0);
@@ -1156,6 +1224,12 @@
 }
 [data-theme="violet"].dark {
   --activity-accent: oklch(0.8 0.111 293.009);
+}
+[data-theme="yuorbit"] {
+  --activity-accent: oklch(0.5 0.14 242);
+}
+[data-theme="yuorbit"].dark {
+  --activity-accent: oklch(0.8 0.095 255);
 }
 
 @theme inline {
@@ -6245,3 +6319,809 @@ button.pa-choice:enabled:not(.pa-choice-chosen):hover {
 body:has([data-pa-roster-menu][data-state="open"]) [data-pa-roster-hovercard] {
   display: none;
 }
+
+/* ===========================================================================
+   YuOrbit Deep Singularity Intro — 100% GPU-Composited (transform + opacity)
+   ========================================================================= */
+@keyframes yuorbit-aura-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes yuorbit-stars-a {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes yuorbit-stars-b {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes yuorbit-orbit-outer {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.84) rotate(-32deg);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes yuorbit-orbit-inner {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.88) rotate(42deg);
+  }
+  100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes yuorbit-core-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.76);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yuorbit-ripple-wave {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55);
+  }
+  25% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.45);
+  }
+}
+
+@keyframes yuorbit-beam-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-20deg) scaleX(0.04);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-20deg) scaleX(1);
+  }
+}
+
+@keyframes yuorbit-wordmark-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yuorbit-subtitle-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 0.76;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yuorbit-skip-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yuorbit-click-ripple {
+  0% {
+    opacity: 0.88;
+    transform: translate3d(-50%, -50%, 0) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(2.8);
+  }
+}
+
+@keyframes yuorbit-overlay-exit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+}
+
+.yuorbit-gpu-layer {
+  will-change: transform, opacity;
+  contain: layout paint;
+  backface-visibility: hidden;
+}
+
+.yuorbit-aura-breathe {
+  animation: yuorbit-aura-breathe 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yuorbit-stars-a {
+  animation: yuorbit-stars-a 3.2s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.yuorbit-stars-b {
+  animation: yuorbit-stars-b 3.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.yuorbit-orbit-outer {
+  animation: yuorbit-orbit-outer 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.yuorbit-orbit-inner {
+  animation: yuorbit-orbit-inner 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.yuorbit-core-in {
+  animation: yuorbit-core-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yuorbit-ripple-wave {
+  animation: yuorbit-ripple-wave 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.yuorbit-beam-sweep {
+  animation: yuorbit-beam-sweep 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+}
+
+.yuorbit-wordmark-in {
+  animation: yuorbit-wordmark-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
+.yuorbit-subtitle-in {
+  animation: yuorbit-subtitle-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.92s both;
+}
+
+.yuorbit-skip-in {
+  animation: yuorbit-skip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.yuorbit-click-ripple {
+  animation: yuorbit-click-ripple 0.3s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.yuorbit-overlay-exit-normal {
+  animation: yuorbit-overlay-exit 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.yuorbit-overlay-exit-skip {
+  animation: yuorbit-overlay-exit 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yuorbit-aura-breathe,
+  .yuorbit-stars-a,
+  .yuorbit-stars-b,
+  .yuorbit-orbit-outer,
+  .yuorbit-orbit-inner,
+  .yuorbit-core-in,
+  .yuorbit-ripple-wave,
+  .yuorbit-beam-sweep,
+  .yuorbit-wordmark-in,
+  .yuorbit-subtitle-in,
+  .yuorbit-skip-in,
+  .yuorbit-click-ripple {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .yuorbit-ripple-wave {
+    opacity: 0 !important;
+  }
+
+  .yuorbit-beam-sweep {
+    transform: rotate(-20deg) !important;
+  }
+}
+
+/* ===========================================================================
+   YuOrbit Obsidian Titanium Hierarchy, Breathing & Tactile Feedback
+   ========================================================================= */
+[data-theme="yuorbit"].dark [data-slot="card"] {
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 6%),
+    0 14px 36px -20px oklch(0.03 0.004 260 / 90%);
+}
+
+[data-theme="yuorbit"].dark [data-slot="card"]:hover {
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 10%),
+    0 18px 40px -20px oklch(0.02 0.004 260 / 95%);
+}
+
+[data-theme="yuorbit"].dark [data-slot="button"][data-variant="default"] {
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 28%),
+    0 4px 14px -4px oklch(0.718 0.125 258 / 32%);
+}
+
+[data-theme="yuorbit"].dark [data-slot="button"][data-variant="default"]:hover {
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 38%),
+    0 6px 20px -4px oklch(0.718 0.125 258 / 46%);
+}
+
+[data-theme="yuorbit"].dark [data-slot="button"][data-variant="default"]:active {
+  box-shadow:
+    inset 0 1px 2px 0 oklch(0.08 0.01 260 / 35%),
+    0 2px 8px -2px oklch(0.718 0.125 258 / 22%);
+}
+
+[data-theme="yuorbit"].dark [data-slot="button"][data-variant="outline"]:hover,
+[data-theme="yuorbit"].dark [data-slot="button"][data-variant="secondary"]:hover {
+  border-color: oklch(1 0 0 / 22%);
+}
+
+[data-theme="yuorbit"] [data-slot="input"]:focus-visible,
+[data-theme="yuorbit"] [data-slot="textarea"]:focus-visible {
+  box-shadow: 0 0 0 3px oklch(0.718 0.125 258 / 18%);
+}
+
+@keyframes yuorbit-dot-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes yuorbit-cta-breathe {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 28%),
+      0 4px 14px -4px oklch(0.718 0.125 258 / 28%);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 40%),
+      0 6px 22px -3px oklch(0.718 0.125 258 / 48%);
+  }
+}
+
+.yuorbit-breathe-dot {
+  animation: yuorbit-dot-breathe 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yuorbit-cta-breathe {
+  animation: yuorbit-cta-breathe 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yuorbit-breathe-dot,
+  .yuorbit-cta-breathe {
+    animation: none !important;
+  }
+}
+
+[data-chat-animations="off"] .yuorbit-breathe-dot,
+[data-chat-animations="off"] .yuorbit-cta-breathe {
+  animation: none !important;
+}
+
+/* ===========================================================================
+   YuOrbit Floating Island Shell, Capsule Tabs & Elevated Composer Pod
+   ========================================================================= */
+[data-theme="yuorbit"].dark .yuorbit-shell-stage {
+  background-color: #050608 !important;
+}
+
+[data-theme="yuorbit"]:not(.dark) .yuorbit-shell-stage {
+  background-color: #e7eef6 !important;
+}
+
+[data-theme="yuorbit"].dark .yuorbit-island {
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 7%),
+    0 14px 34px -18px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="yuorbit"].dark .yuorbit-main-island {
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 8%),
+    0 18px 42px -22px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="yuorbit"]:not(.dark) .yuorbit-island,
+[data-theme="yuorbit"]:not(.dark) .yuorbit-main-island {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 12px 30px -18px rgba(15, 23, 42, 0.14);
+}
+
+/* Replace hard full-height vertical dividers with breathing island gaps */
+[data-theme="yuorbit"] .yuorbit-island-gap {
+  width: 0.5rem !important;
+  background: transparent !important;
+}
+
+[data-theme="yuorbit"] .yuorbit-island-gap::before {
+  opacity: 0;
+  border-radius: 9999px;
+  width: 3px;
+}
+
+[data-theme="yuorbit"]
+  .yuorbit-island-gap[data-resize-handle-state="hover"]::before,
+[data-theme="yuorbit"]
+  .yuorbit-island-gap[data-resize-handle-state="drag"]::before {
+  opacity: 1;
+  background: var(--primary);
+}
+
+/* Apple floating capsule tabs (replace Chrome-style concave tab seats) */
+[data-theme="yuorbit"] .browser-tab-seat {
+  display: none !important;
+}
+
+[data-theme="yuorbit"] .browser-tab-item::before,
+[data-theme="yuorbit"] .tab-strip-tail::before {
+  display: none !important;
+}
+
+[data-theme="yuorbit"] .ws-strip-line {
+  border-bottom-color: transparent !important;
+}
+
+[data-theme="yuorbit"] .browser-tab-item {
+  margin: 5px 2px;
+}
+
+[data-theme="yuorbit"] .browser-tab-content {
+  border-radius: 9999px !important;
+  padding-bottom: 0 !important;
+  padding-left: 0.75rem !important;
+}
+
+[data-theme="yuorbit"] .browser-tab-item[data-active="true"] .browser-tab-content {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 7%),
+    0 2px 8px -4px oklch(0 0 0 / 45%);
+}
+
+[data-theme="yuorbit"] .browser-tab-hover::before {
+  inset: 0 !important;
+  border-radius: 9999px !important;
+}
+
+/* Elevated Commander Composer Pod */
+[data-theme="yuorbit"].dark .codeg-composer-chrome {
+  background-color: #121419 !important;
+  border-color: oklch(1 0 0 / 11%);
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 7%),
+    0 18px 40px -22px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="yuorbit"].dark .codeg-composer-chrome:focus-within {
+  border-color: oklch(0.718 0.125 258 / 50%);
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 8%),
+    0 0 0 3px oklch(0.718 0.125 258 / 22%),
+    0 18px 40px -22px rgba(0, 0, 0, 0.92);
+}
+
+[data-theme="yuorbit"]:not(.dark) .codeg-composer-chrome {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.16);
+}
+
+/* Claude Code editorial reading flow */
+[data-theme="yuorbit"] [data-workspace-pane="conversation"] .prose {
+  line-height: 1.72;
+  letter-spacing: -0.005em;
+}
+
+[data-theme="yuorbit"] .activity-capsule {
+  border-radius: 9999px !important;
+  border: 1px solid var(--border);
+}
+
+/* ===========================================================================
+   YuOrbit Ambient Workspace Backdrops (3 Presets, Pure GPU)
+   ========================================================================= */
+[data-workspace-bg="on"] .yuorbit-ambient-backdrop {
+  display: none !important;
+}
+
+[data-workspace-bg="on"] [data-testid="yuorbit-backdrop-toggle"] {
+  opacity: 0.45;
+}
+
+.yuorbit-ambient-backdrop {
+  --yuorbit-orbit-ink: rgba(15, 23, 42, 0.24);
+  --yuorbit-orbit-accent: rgba(2, 132, 199, 0.48);
+}
+
+.dark .yuorbit-ambient-backdrop {
+  --yuorbit-orbit-ink: rgba(226, 232, 240, 0.34);
+  --yuorbit-orbit-accent: rgba(122, 162, 247, 0.62);
+}
+
+.yuorbit-backdrop-wash,
+.yuorbit-backdrop-detail,
+.yuorbit-backdrop-breathe-wrap {
+  transition: opacity 650ms ease;
+}
+
+.yuorbit-ambient-backdrop[data-intensity="hero"] .yuorbit-backdrop-wash,
+.yuorbit-ambient-backdrop[data-intensity="hero"] .yuorbit-backdrop-detail,
+.yuorbit-ambient-backdrop[data-intensity="hero"] .yuorbit-backdrop-breathe-wrap {
+  opacity: 1;
+}
+
+.yuorbit-ambient-backdrop[data-intensity="subtle"] .yuorbit-backdrop-wash {
+  opacity: 0.42;
+}
+
+.yuorbit-ambient-backdrop[data-intensity="subtle"] .yuorbit-backdrop-detail {
+  opacity: 0.16;
+}
+
+.yuorbit-ambient-backdrop[data-intensity="subtle"] .yuorbit-backdrop-breathe-wrap {
+  opacity: 0.34;
+}
+
+/* --- Preset 1: Star Orbit (深空星轨) --- */
+.dark .yuorbit-ambient-backdrop[data-preset="orbit"] .yuorbit-backdrop-wash {
+  background-image:
+    radial-gradient(
+      ellipse 72% 48% at 50% 6%,
+      rgba(226, 232, 240, 0.08) 0%,
+      rgba(122, 162, 247, 0.085) 38%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 56% 52% at 86% 88%,
+      rgba(99, 102, 241, 0.09) 0%,
+      transparent 72%
+    );
+}
+
+:root:not(.dark) .yuorbit-ambient-backdrop[data-preset="orbit"] .yuorbit-backdrop-wash {
+  background-image:
+    radial-gradient(
+      ellipse 72% 48% at 50% 6%,
+      rgba(2, 132, 199, 0.09) 0%,
+      rgba(148, 163, 184, 0.08) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 54% 48% at 86% 88%,
+      rgba(56, 189, 248, 0.08) 0%,
+      transparent 72%
+    );
+}
+
+.dark .yuorbit-backdrop-orbit-glow {
+  background-image: radial-gradient(
+    ellipse 52% 38% at 50% 34%,
+    rgba(122, 162, 247, 0.14) 0%,
+    rgba(99, 102, 241, 0.05) 45%,
+    transparent 74%
+  );
+  animation: yuorbit-backdrop-pulse 9.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+:root:not(.dark) .yuorbit-backdrop-orbit-glow {
+  background-image: radial-gradient(
+    ellipse 52% 38% at 50% 34%,
+    rgba(2, 132, 199, 0.12) 0%,
+    rgba(125, 211, 252, 0.06) 46%,
+    transparent 74%
+  );
+  animation: yuorbit-backdrop-pulse 9.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* --- Preset 2: Precision Grid (精密点阵) --- */
+.dark .yuorbit-ambient-backdrop[data-preset="grid"] .yuorbit-backdrop-wash {
+  background-image: radial-gradient(
+    ellipse 76% 52% at 50% 0%,
+    rgba(226, 232, 240, 0.075) 0%,
+    rgba(122, 162, 247, 0.075) 40%,
+    transparent 76%
+  );
+}
+
+:root:not(.dark) .yuorbit-ambient-backdrop[data-preset="grid"] .yuorbit-backdrop-wash {
+  background-image: radial-gradient(
+    ellipse 76% 52% at 50% 0%,
+    rgba(2, 132, 199, 0.085) 0%,
+    rgba(148, 163, 184, 0.07) 42%,
+    transparent 76%
+  );
+}
+
+.dark .yuorbit-backdrop-grid-dots {
+  background-image: radial-gradient(
+    circle,
+    rgba(198, 214, 255, 0.25) 1px,
+    transparent 1.25px
+  );
+  background-size: 28px 28px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 72% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.45) 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 76% 72% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.45) 68%,
+    transparent 100%
+  );
+}
+
+:root:not(.dark) .yuorbit-backdrop-grid-dots {
+  background-image: radial-gradient(
+    circle,
+    rgba(15, 23, 42, 0.16) 1px,
+    transparent 1.25px
+  );
+  background-size: 28px 28px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 72% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.45) 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 76% 72% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.45) 68%,
+    transparent 100%
+  );
+}
+
+.dark .yuorbit-backdrop-grid-axes {
+  background-image:
+    linear-gradient(to right, rgba(122, 162, 247, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122, 162, 247, 0.055) 1px, transparent 1px);
+  background-size: 112px 112px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 60% at 50% 46%,
+    #000 20%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 60% at 50% 46%,
+    #000 20%,
+    transparent 92%
+  );
+}
+
+:root:not(.dark) .yuorbit-backdrop-grid-axes {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+  background-size: 112px 112px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 60% at 50% 46%,
+    #000 20%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 60% at 50% 46%,
+    #000 20%,
+    transparent 92%
+  );
+}
+
+.dark .yuorbit-backdrop-grid-glow {
+  background-image: radial-gradient(
+    ellipse 46% 36% at 50% 42%,
+    rgba(122, 162, 247, 0.13) 0%,
+    rgba(198, 214, 255, 0.04) 48%,
+    transparent 74%
+  );
+  animation: yuorbit-backdrop-pulse 8.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+:root:not(.dark) .yuorbit-backdrop-grid-glow {
+  background-image: radial-gradient(
+    ellipse 46% 36% at 50% 42%,
+    rgba(2, 132, 199, 0.11) 0%,
+    rgba(186, 230, 253, 0.08) 48%,
+    transparent 74%
+  );
+  animation: yuorbit-backdrop-pulse 8.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* --- Preset 3: Deep Aurora (极光深空) --- */
+.dark .yuorbit-ambient-backdrop[data-preset="aurora"] .yuorbit-backdrop-wash {
+  background-image: radial-gradient(
+    ellipse 86% 62% at 50% 18%,
+    rgba(99, 102, 241, 0.1) 0%,
+    rgba(56, 189, 248, 0.05) 45%,
+    transparent 80%
+  );
+}
+
+:root:not(.dark) .yuorbit-ambient-backdrop[data-preset="aurora"] .yuorbit-backdrop-wash {
+  background-image: radial-gradient(
+    ellipse 86% 62% at 50% 18%,
+    rgba(14, 165, 233, 0.09) 0%,
+    rgba(99, 102, 241, 0.05) 46%,
+    transparent 80%
+  );
+}
+
+.dark .yuorbit-backdrop-aurora-veil {
+  background-image: radial-gradient(
+    ellipse 70% 34% at 50% 0%,
+    rgba(198, 214, 255, 0.075) 0%,
+    transparent 72%
+  );
+}
+
+:root:not(.dark) .yuorbit-backdrop-aurora-veil {
+  background-image: radial-gradient(
+    ellipse 70% 34% at 50% 0%,
+    rgba(255, 255, 255, 0.72) 0%,
+    transparent 72%
+  );
+}
+
+.dark .yuorbit-backdrop-aurora-a {
+  background-image: radial-gradient(
+    ellipse 58% 36% at 28% 24%,
+    rgba(122, 162, 247, 0.19) 0%,
+    rgba(56, 189, 248, 0.1) 36%,
+    transparent 72%
+  );
+  animation: yuorbit-aurora-drift-a 9.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.dark .yuorbit-backdrop-aurora-b {
+  background-image: radial-gradient(
+    ellipse 56% 38% at 74% 68%,
+    rgba(99, 102, 241, 0.18) 0%,
+    rgba(122, 162, 247, 0.09) 38%,
+    transparent 74%
+  );
+  animation: yuorbit-aurora-drift-b 10.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+:root:not(.dark) .yuorbit-backdrop-aurora-a {
+  background-image: radial-gradient(
+    ellipse 58% 36% at 28% 24%,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(2, 132, 199, 0.08) 38%,
+    transparent 72%
+  );
+  animation: yuorbit-aurora-drift-a 9.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+:root:not(.dark) .yuorbit-backdrop-aurora-b {
+  background-image: radial-gradient(
+    ellipse 56% 38% at 74% 68%,
+    rgba(99, 102, 241, 0.12) 0%,
+    rgba(56, 189, 248, 0.08) 40%,
+    transparent 74%
+  );
+  animation: yuorbit-aurora-drift-b 10.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes yuorbit-backdrop-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.035);
+  }
+}
+
+@keyframes yuorbit-aurora-drift-a {
+  0%,
+  100% {
+    opacity: 0.76;
+    transform: translate3d(-1.5%, -1%, 0) scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes yuorbit-aurora-drift-b {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(1.5%, 1%, 0) scale(1.02);
+  }
+  50% {
+    opacity: 0.98;
+    transform: translate3d(-2%, -1.5%, 0) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yuorbit-backdrop-orbit-glow,
+  .yuorbit-backdrop-grid-glow,
+  .yuorbit-backdrop-aurora-a,
+  .yuorbit-backdrop-aurora-b {
+    animation: none !important;
+  }
+}
+
+[data-chat-animations="off"] .yuorbit-backdrop-orbit-glow,
+[data-chat-animations="off"] .yuorbit-backdrop-grid-glow,
+[data-chat-animations="off"] .yuorbit-backdrop-aurora-a,
+[data-chat-animations="off"] .yuorbit-backdrop-aurora-b {
+  animation: none !important;
+}
+

@@ -4685,7 +4685,7 @@ export function buildAcpAdapterCheck(
       status: installed && sawNative ? "pass" : "warn",
       message: acpText(
         "zcode.adapterInfo",
-        "Codeg runs {adapterPackage} as an ACP bridge. Install and sign in to the official ZCode runtime first; the bridge uses its existing configuration.",
+        "YuOrbit runs {adapterPackage} as an ACP bridge. Install and sign in to the official ZCode runtime first; the bridge uses its existing configuration.",
         values
       ),
       fixes: [
@@ -4701,20 +4701,20 @@ export function buildAcpAdapterCheck(
     ? sawNative
       ? [
           "adapter.readyWithNative",
-          `Adapter ${values.adapterCmd} installed; Codeg launches it, not your ${values.nativeCmd} at ${values.nativePath}. Both use the same sign-in and settings in ${values.configDir}.`,
+          `Adapter ${values.adapterCmd} installed; YuOrbit launches it, not your ${values.nativeCmd} at ${values.nativePath}. Both use the same sign-in and settings in ${values.configDir}.`,
         ]
       : [
           "adapter.ready",
-          `Adapter ${values.adapterCmd} installed; Codeg launches it. The ${values.nativeLabel} isn't required; if installed, both share ${values.configDir}.`,
+          `Adapter ${values.adapterCmd} installed; YuOrbit launches it. The ${values.nativeLabel} isn't required; if installed, both share ${values.configDir}.`,
         ]
     : sawNative
       ? [
           "adapter.missingWithNative",
-          `Found ${values.nativeLabel} at ${values.nativePath}, but it doesn't speak ACP, so Codeg needs the adapter ${values.adapterPackage}. It leaves ${values.nativeCmd} untouched and shares ${values.configDir} sign-in and settings. Install it below.`,
+          `Found ${values.nativeLabel} at ${values.nativePath}, but it doesn't speak ACP, so YuOrbit needs the adapter ${values.adapterPackage}. It leaves ${values.nativeCmd} untouched and shares ${values.configDir} sign-in and settings. Install it below.`,
         ]
       : [
           "adapter.missing",
-          `The ${values.nativeLabel} doesn't speak ACP, so Codeg needs the adapter ${values.adapterPackage}. It ships its own runtime, so ${values.nativeCmd} isn't required; if present, both use the same sign-in and settings in ${values.configDir}. Install it below.`,
+          `The ${values.nativeLabel} doesn't speak ACP, so YuOrbit needs the adapter ${values.adapterPackage}. It ships its own runtime, so ${values.nativeCmd} isn't required; if present, both use the same sign-in and settings in ${values.configDir}. Install it below.`,
         ]
 
   return {
@@ -4799,7 +4799,7 @@ export function buildVersionCheck(
             : "version.systemInstalled",
           agent.supports_self_update
             ? "{versionText}. Official install; Upgrade runs its own updater."
-            : "{versionText}. Managed by its own installer; Codeg launches it as-is.",
+            : "{versionText}. Managed by its own installer; YuOrbit launches it as-is.",
           {
             versionText: installed
               ? acpText("version.localOnly", "Local: {localVersion}", {

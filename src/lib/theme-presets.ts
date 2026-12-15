@@ -7,6 +7,7 @@ import type { CSSProperties } from "react"
  * 实际 CSS 变量值定义在 src/app/globals.css 的 [data-theme="..."] 选择器中。
  */
 export const THEME_COLORS = [
+  "yuorbit",
   "neutral",
   "zinc",
   "slate",
@@ -65,7 +66,7 @@ export function normalizeFolderThemeColor(
  * 默认主题色。选用 "neutral" 是因为它对应当前 globals.css 的现存 :root 值
  * （所有 chroma=0 的纯灰阶），可保证升级后视觉零差异。
  */
-export const DEFAULT_THEME_COLOR: ThemeColor = "neutral"
+export const DEFAULT_THEME_COLOR: ThemeColor = "yuorbit"
 
 /**
  * UI 预览用的代表色（OKLch 字符串，对应各预设的 primary 色 light 版本）。
@@ -76,6 +77,7 @@ export const DEFAULT_THEME_COLOR: ThemeColor = "neutral"
  * 自己对应预设的代表色，不能跟随当前激活的主题色。
  */
 export const THEME_COLOR_PREVIEW: Record<ThemeColor, string> = {
+  yuorbit: "oklch(0.718 0.125 258)",
   neutral: "oklch(0.205 0 0)",
   zinc: "oklch(0.21 0.006 285.885)",
   slate: "oklch(0.208 0.042 265.755)",
@@ -113,6 +115,7 @@ export const THEME_COLOR_TITLE: Record<
   ThemeColor,
   { light: string; dark: string }
 > = {
+  yuorbit: { light: "oklch(0.5 0.14 242)", dark: "oklch(0.8 0.095 255)" },
   neutral: { light: "oklch(0.205 0 0)", dark: "oklch(0.87 0 0)" },
   zinc: {
     light: "oklch(0.21 0.006 285.885)",

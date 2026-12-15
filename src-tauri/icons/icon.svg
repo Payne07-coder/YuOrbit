@@ -1,45 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!--
-    Full-bleed on purpose: the web favicon, the Windows .ico and the Linux PNGs
-    all want the canvas filled. macOS is the exception — it needs an 824/1024
-    safe-area inset — and that inset is applied when building icon.icns:
-
-        python3 src-tauri/icons/macos-icon.gen.py
-
-    Re-run it after changing anything below, or the Dock icon keeps the old art.
-  -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <!-- 代码符号渐变 -->
-    <linearGradient id="code" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#dcdfe9"/>
-      <stop offset="100%" style="stop-color:#cdd1e2"/>
+    <clipPath id="baseClipD3">
+      <rect x="16" y="16" width="480" height="480" rx="112"/>
+    </clipPath>
+    <linearGradient id="bgD3" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#10111A"/>
+      <stop offset="55%" stop-color="#07070C"/>
+      <stop offset="100%" stop-color="#020204"/>
     </linearGradient>
-    <!-- 色料三元色 -->
-    <linearGradient id="bubble1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ff4081"/>
-      <stop offset="100%" style="stop-color:#e91e63"/>
+    <radialGradient id="ambientD3" cx="50%" cy="54%" r="52%">
+      <stop offset="0%" stop-color="#FF8F3F" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#9A3412" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#020204" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Gravitational lensing upper & lower golden-white arch -->
+    <linearGradient id="lensGradD3" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="35%" stop-color="#F59E0B"/>
+      <stop offset="68%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#EA580C"/>
     </linearGradient>
-    <linearGradient id="bubble2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ffeb3b"/>
-      <stop offset="100%" style="stop-color:#fdd835"/>
+    <!-- Sweeping tilted accretion disk band -->
+    <linearGradient id="diskGradD3" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.05"/>
+      <stop offset="28%" stop-color="#FDBA74" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#FB923C" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0.05"/>
     </linearGradient>
-    <linearGradient id="bubble3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#29b6f6"/>
-      <stop offset="100%" style="stop-color:#03a9f4"/>
+    <linearGradient id="rimD3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.24"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.01"/>
     </linearGradient>
+    <clipPath id="diskFrontD3">
+      <rect x="0" y="255.5" width="512" height="256.5"/>
+    </clipPath>
+    <filter id="lensGlowD3" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="beamGlowD3" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- 圆角矩形背景 -->
-  <rect x="0" y="0" width="512" height="512" rx="90" ry="90" fill="#1a1a2e"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgD3)"/>
+  <g clip-path="url(#baseClipD3)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#ambientD3)"/>
 
-  <!-- 代码尖括号 < > -->
-  <polyline points="180,186 100,256 180,326"
-    fill="none" stroke="url(#code)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
-  <polyline points="332,186 412,256 332,326"
-    fill="none" stroke="url(#code)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Distant lonely star in deep upper sky -->
+    <circle cx="386" cy="122" r="9" fill="#FFF7DF" filter="url(#beamGlowD3)"/>
+    <circle cx="386" cy="122" r="5" fill="#FFFFFF"/>
+    <circle cx="118" cy="138" r="2.2" fill="#E2E8F0" opacity="0.65"/>
 
-  <!-- 中间三个圆点（横排） -->
-  <circle cx="206" cy="256" r="30" fill="url(#bubble1)" opacity="0.95"/>
-  <circle cx="256" cy="256" r="36" fill="url(#bubble2)" opacity="0.95"/>
-  <circle cx="306" cy="256" r="30" fill="url(#bubble3)" opacity="0.95"/>
+    <!-- Tilted Gargantua-style Lensing & Accretion Assembly (-20 deg) -->
+    <g transform="rotate(-20 256 266)">
+      <!-- Lensing photon ring halo (appears bent around top & bottom of singularity) -->
+      <circle cx="256" cy="266" r="110" fill="none" stroke="url(#lensGradD3)" stroke-width="22" filter="url(#lensGlowD3)"/>
+      <circle cx="256" cy="266" r="106" fill="none" stroke="#FFFBEB" stroke-width="5"/>
+
+      <!-- Pure Abyssal Event Horizon Sphere -->
+      <circle cx="256" cy="266" r="96" fill="#020205"/>
+
+      <!-- Sweeping Equatorial Accretion Band crossing cleanly in front of the singularity -->
+      <ellipse cx="256" cy="266" rx="236" ry="20" fill="url(#diskGradD3)" opacity="0.24" filter="url(#lensGlowD3)"/>
+      <ellipse cx="256" cy="266" rx="228" ry="10.5" fill="url(#diskGradD3)" filter="url(#beamGlowD3)"/>
+      <ellipse cx="256" cy="266" rx="212" ry="4.5" fill="#FFFFFF"/>
+
+      <!-- Extra subtle lower-front rim bounce for depth -->
+      <g clip-path="url(#diskFrontD3)" opacity="0.45">
+        <ellipse cx="256" cy="266" rx="214" ry="42" fill="none" stroke="url(#diskGradD3)" stroke-width="3.5"/>
+      </g>
+    </g>
+  </g>
+
+  <rect x="17" y="17" width="478" height="478" rx="111" fill="none" stroke="url(#rimD3)" stroke-width="2"/>
 </svg>

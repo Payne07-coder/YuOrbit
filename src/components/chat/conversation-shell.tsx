@@ -35,6 +35,7 @@ import { QuestionDialog } from "@/components/chat/question-dialog"
 import { AskQuestionCard } from "@/components/chat/ask-question-card"
 import { PlanApprovalCard } from "@/components/chat/plan-approval-card"
 import { MarkdownImageProvider } from "@/components/ai-elements/markdown-local-image"
+import { YuOrbitAmbientBackdrop } from "@/components/layout/yuorbit-ambient-backdrop"
 
 interface ConversationShellProps {
   status: ConnectionStatus | null
@@ -169,6 +170,8 @@ interface ConversationShellProps {
    *  handles' layout maths would be off by the zoom factor, and a card has no
    *  window edge to keep clear. */
   resizableWidth?: boolean
+  /** Ambient GPU backdrop intensity for the conversation workspace ("hero" on welcome stage, "subtle" in active transcript). */
+  ambientIntensity?: "hero" | "subtle"
 }
 
 export function ConversationShell({
@@ -235,14 +238,18 @@ export function ConversationShell({
   onInjectConsumed,
   conversationId,
   resizableWidth = false,
+  ambientIntensity,
 }: ConversationShellProps) {
   return (
     // The gutter keeps the chat column (transcript and composer alike) off
     // the window edge, so its width handles stay grabbable at any width.
     <div
-      className="relative flex h-full min-h-0 flex-col"
+      className="relative isolate flex h-full min-h-0 flex-col overflow-hidden"
       style={resizableWidth ? chatGutterStyle : undefined}
     >
+      {ambientIntensity ? (
+        <YuOrbitAmbientBackdrop intensity={ambientIntensity} />
+      ) : null}
       {topBanner}
 
       {/* Above the transcript, not down in the composer dock: Remote Control

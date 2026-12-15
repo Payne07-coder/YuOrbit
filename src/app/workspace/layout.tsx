@@ -26,6 +26,7 @@ import { FolderTitleBar } from "@/components/layout/folder-title-bar"
 import { Sidebar } from "@/components/layout/sidebar"
 import { WorkspaceDocumentTitle } from "@/components/layout/workspace-document-title"
 import { StatusBar } from "@/components/layout/status-bar"
+import { YuOrbitIntroOverlay } from "@/components/layout/yuorbit-intro-overlay"
 import {
   AppWorkspaceProvider,
   ConversationStatusEventBridge,
@@ -464,7 +465,7 @@ function WorkspaceContent({ children }: { children: React.ReactNode }) {
                   TOP-edge strips re-create the corner reserves themselves (see
                   SplitStripCornerReserve in conversation-detail-panel). */}
                 {!isConvSplit && (
-                  <div className="flex h-10 shrink-0 items-stretch bg-muted ws-transparent-bg">
+                  <div className="flex h-10 shrink-0 items-stretch bg-transparent ws-transparent-bg">
                     <ChromeReserve width={leftCornerWidth} />
                     <div className="flex min-w-0 flex-1 items-stretch">
                       {showConvStrip ? (
@@ -584,7 +585,7 @@ function WorkspaceContent({ children }: { children: React.ReactNode }) {
                     hairline bottom border (ws-strip-line) sits under the reserves
                     and inactive tabs, arching over the active tab (the active
                     browser-tab-item's `::after`) — same as the conversation column. */}
-                <div className="flex h-10 shrink-0 items-stretch bg-muted ws-transparent-bg">
+                <div className="flex h-10 shrink-0 items-stretch bg-transparent ws-transparent-bg">
                   {fileHoldsLeft && <ChromeReserve width={leftCornerWidth} />}
                   <div className="flex min-w-0 flex-1 items-stretch">
                     <FileWorkspaceTabBar />
@@ -1286,7 +1287,7 @@ function FolderWorkspaceShell({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={shellContainerRef}
-      className="flex flex-1 min-h-0 overflow-hidden"
+      className="flex flex-1 min-h-0 overflow-hidden px-2.5 pt-2 pb-1.5"
     >
       <ResizablePanelGroup
         id={FOLDER_SHELL_GROUP_ID}
@@ -1308,7 +1309,7 @@ function FolderWorkspaceShell({ children }: { children: React.ReactNode }) {
               it closes, but the panel keeps a shrinking width for the 240ms
               slide — an un-backed wrapper would show the root `bg-background`
               (white) through that gap. */}
-          <div className="h-full min-h-0 overflow-hidden ws-surface-sidebar">
+          <div className="h-full min-h-0 overflow-hidden ws-surface-sidebar yuorbit-island rounded-2xl border border-border/80">
             {sidebarElement}
           </div>
         </ResizablePanel>
@@ -1317,7 +1318,9 @@ function FolderWorkspaceShell({ children }: { children: React.ReactNode }) {
           withHandle
           disabled={!sidebarOpen}
           className={
-            sidebarOpen ? "" : "pointer-events-none w-0 opacity-0 after:w-0"
+            sidebarOpen
+              ? "yuorbit-island-gap"
+              : "pointer-events-none w-0 opacity-0 after:w-0"
           }
         />
 
@@ -1329,7 +1332,7 @@ function FolderWorkspaceShell({ children }: { children: React.ReactNode }) {
         >
           <main
             ref={mainContainerRef}
-            className="flex h-full min-h-0 flex-col overflow-hidden"
+            className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-border/80 bg-background yuorbit-main-island"
           >
             <ResizablePanelGroup
               id={FOLDER_MAIN_GROUP_ID}
@@ -1393,7 +1396,9 @@ function FolderWorkspaceShell({ children }: { children: React.ReactNode }) {
           withHandle
           disabled={!auxOpen}
           className={
-            auxOpen ? "" : "pointer-events-none w-0 opacity-0 after:w-0"
+            auxOpen
+              ? "yuorbit-island-gap"
+              : "pointer-events-none w-0 opacity-0 after:w-0"
           }
         />
 
@@ -1412,7 +1417,7 @@ function FolderWorkspaceShell({ children }: { children: React.ReactNode }) {
               paired `bg-background` is the off-state (image disabled): equivalent
               to the old opaque wrapper, so the 240ms collapse slide still never
               flashes white while AuxPanel `return null`s. */}
-          <div className="h-full min-h-0 overflow-hidden bg-background ws-transparent-bg">
+          <div className="h-full min-h-0 overflow-hidden bg-background ws-transparent-bg yuorbit-island rounded-2xl border border-border/80">
             {auxElement}
           </div>
         </ResizablePanel>
@@ -1436,7 +1441,10 @@ function FolderLayoutShell({ children }: { children: React.ReactNode }) {
   const fillStyle = FILL_MODE_STYLE[workspaceBgFillMode]
 
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden bg-background text-foreground pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+    <div
+      data-yuorbit-shell="floating"
+      className="fixed inset-0 flex flex-col overflow-hidden bg-background yuorbit-shell-stage text-foreground pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
+    >
       {/* 用户背景图片：铺在整个工作区底层。根 div 是 fixed，已建立层叠上下文，故
           -z-10 绘于自身 bg-background 之上、所有流内容之下。遮罩是朝 --background 的
           面纱（明暗自适配），保证内容可读；结构性面板的半透明由 globals.css 的
@@ -1489,16 +1497,18 @@ function FolderLayoutShell({ children }: { children: React.ReactNode }) {
           beneath these (see leftChromeReserve / rightChromeReserve). */}
       {!isMobile && (
         <>
-          <div className="absolute left-0 top-0 z-50 h-10">
+          <div className="absolute left-2.5 top-2 z-50 h-10">
             <LeftEdgeChrome />
           </div>
           <div
-            className="absolute top-0 z-50 h-10"
-            style={{ right: winLinuxControls ? WINDOW_CAPTION_WIDTH : 0 }}
+            className="absolute top-2 z-50 h-10"
+            style={{
+              right: (winLinuxControls ? WINDOW_CAPTION_WIDTH : 0) + 10,
+            }}
           >
             <RightEdgeChrome />
           </div>
-          <div className="absolute right-0 top-0 z-50 h-10">
+          <div className="absolute right-2.5 top-2 z-50 h-10">
             <WindowControls />
           </div>
         </>
@@ -1655,12 +1665,15 @@ export default function WorkspaceLayout({
   children: React.ReactNode
 }) {
   return (
-    <Suspense>
-      <RemoteConnectionGate>
-        <UpdateProvider>
-          <WorkspaceLayoutInner>{children}</WorkspaceLayoutInner>
-        </UpdateProvider>
-      </RemoteConnectionGate>
-    </Suspense>
+    <>
+      <YuOrbitIntroOverlay />
+      <Suspense>
+        <RemoteConnectionGate>
+          <UpdateProvider>
+            <WorkspaceLayoutInner>{children}</WorkspaceLayoutInner>
+          </UpdateProvider>
+        </RemoteConnectionGate>
+      </Suspense>
+    </>
   )
 }
