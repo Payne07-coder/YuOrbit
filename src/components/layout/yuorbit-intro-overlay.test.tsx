@@ -16,10 +16,12 @@ describe("YuOrbitIntroOverlay", () => {
     sessionStorage.clear()
   })
 
-  it("renders intro overlay on cold start when sessionStorage is empty", () => {
+  it("renders intro overlay on cold start when sessionStorage is empty", async () => {
     render(<YuOrbitIntroOverlay />)
 
-    expect(screen.getByTestId("yuorbit-intro-overlay")).toBeInTheDocument()
+    expect(
+      await screen.findByTestId("yuorbit-intro-overlay")
+    ).toBeInTheDocument()
     expect(screen.getByText("YuOrbit")).toBeInTheDocument()
     expect(screen.getByText("点击任意处或按 Esc 跳过")).toBeInTheDocument()
   })
@@ -27,7 +29,7 @@ describe("YuOrbitIntroOverlay", () => {
   it("skips on overlay click and persists played flag to sessionStorage", async () => {
     render(<YuOrbitIntroOverlay />)
 
-    const overlay = screen.getByTestId("yuorbit-intro-overlay")
+    const overlay = await screen.findByTestId("yuorbit-intro-overlay")
     fireEvent.click(overlay, { clientX: 120, clientY: 160 })
 
     expect(sessionStorage.getItem(YUORBIT_INTRO_STORAGE_KEY)).toBe("1")
@@ -45,7 +47,9 @@ describe("YuOrbitIntroOverlay", () => {
   it("skips on Escape key press and persists played flag", async () => {
     render(<YuOrbitIntroOverlay />)
 
-    expect(screen.getByTestId("yuorbit-intro-overlay")).toBeInTheDocument()
+    expect(
+      await screen.findByTestId("yuorbit-intro-overlay")
+    ).toBeInTheDocument()
 
     fireEvent.keyDown(window, { key: "Escape" })
     expect(sessionStorage.getItem(YUORBIT_INTRO_STORAGE_KEY)).toBe("1")

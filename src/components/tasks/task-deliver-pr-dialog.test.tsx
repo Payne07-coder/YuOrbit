@@ -167,7 +167,7 @@ describe("TaskDeliverPrDialog — the pull request's description", () => {
       name: "Pull request description",
     })
     await userEvent.type(body, "Adds a cache.")
-    // The preview shows what codeg adds after it.
+    // The preview shows what YuOrbit adds after it.
     expect(
       screen.getByText(/Adds a cache\.\s+---\s+Prepared by \[codeg\]/)
     ).toBeInTheDocument()
@@ -687,7 +687,7 @@ describe("TaskDeliverPrDialog", () => {
     )
     const first = renderDialog(localTask())
     expect(
-      await screen.findByText(/origin is on git\.corp\.example, which codeg/)
+      await screen.findByText(/origin is on git\.corp\.example, which YuOrbit/)
     ).toBeInTheDocument()
     expect(
       screen.getByText(/If git\.corp\.example is a self-hosted/)
@@ -782,7 +782,7 @@ describe("TaskDeliverPrDialog", () => {
     settingsMock.mockResolvedValue(settings())
     remoteMock.mockResolvedValue(remote({ supported: false }))
     renderDialog(localTask())
-    await screen.findByText(/origin is on github\.com, which codeg/)
+    await screen.findByText(/origin is on github\.com, which YuOrbit/)
 
     // An account for the host was added in the settings window.
     remoteMock.mockResolvedValue(remote())

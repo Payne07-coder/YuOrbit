@@ -26,8 +26,8 @@ vi.mock("@/components/layout/status-bar-mcp", () => ({
 vi.mock("@/components/layout/status-bar-computer", () => ({
   StatusBarComputer: () => null,
 }))
-vi.mock("@/components/layout/status-bar-update", () => ({
-  StatusBarUpdate: () => <span data-testid="update" />,
+vi.mock("@/components/layout/status-bar-backdrop", () => ({
+  StatusBarBackdrop: () => <span data-testid="backdrop" />,
 }))
 vi.mock("@/components/layout/command-dropdown", () => ({
   CommandDropdown: () => null,
@@ -154,9 +154,9 @@ describe("StatusBarExtensions", () => {
     ).toEqual(["blocked", "errors"])
     expect(screen.queryByText("quiet")).toBeNull()
     // In the right cluster, ahead of the built-in items.
-    const update = screen.getByTestId("update")
-    expect(zone?.parentElement).toBe(update.parentElement)
-    expect(zone?.nextElementSibling).toBe(update)
+    const backdrop = screen.getByTestId("backdrop")
+    expect(zone?.parentElement).toBe(backdrop.parentElement)
+    expect(zone?.nextElementSibling).toBe(backdrop)
     expect(zone?.parentElement?.lastElementChild).toBe(
       screen.getByTestId("alerts")
     )
@@ -233,7 +233,7 @@ describe("StatusBarExtensions", () => {
     )
     // In the phone bar's right cluster, ahead of its built-in items, at its
     // spacing.
-    expect(zone?.nextElementSibling).toBe(screen.getByTestId("update"))
+    expect(zone?.nextElementSibling).toBe(screen.getByTestId("backdrop"))
     expect(zone).toHaveClass("gap-3")
     // An item with an icon is the icon alone, as the built-in items are; its
     // text moves into the tooltip and the accessible name.

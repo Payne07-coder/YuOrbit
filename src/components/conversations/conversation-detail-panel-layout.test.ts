@@ -235,7 +235,7 @@ describe("ConversationDetailPanel new conversation layout", () => {
 
     const pickerWrapper = messageInputSource.slice(pickerStart, pickerEnd)
     expect(messageInputSource).toContain(
-      '"overflow-hidden rounded-xl transition-colors"'
+      '"overflow-hidden rounded-[22px] transition-colors"'
     )
     expect(messageInputSource).not.toContain("bg-muted/60")
     // The rounded border lives in the always-on base (so the active-session flow
@@ -246,7 +246,7 @@ describe("ConversationDetailPanel new conversation layout", () => {
     // The resting border is `border-foreground/20` (a touch darker than the
     // near-invisible default `border-input`, and legible over a background image).
     expect(messageInputSource).toContain(
-      "rounded-xl border border-foreground/20 bg-transparent transition-colors"
+      "rounded-[22px] border border-foreground/20 bg-transparent transition-all duration-200"
     )
     expect(messageInputSource).toContain(
       '"bg-background ws-transparent-bg focus-within:border-ring focus-within:ring-[3px] focus-within:ring-inset focus-within:ring-ring/50"'

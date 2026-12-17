@@ -932,7 +932,7 @@ describe("SkillsSection — by agent", () => {
       sourceId: "brainstorming",
       newId: "brainstorming-copy",
     })
-    // The copy, open in the editor, in Codeg's store.
+    // The copy, open in the editor, in YuOrbit's store.
     await waitFor(() =>
       expect(screen.getByRole("dialog").textContent).toContain(
         "Edit brainstorming-copy"
@@ -982,7 +982,7 @@ describe("SkillsSection — by agent", () => {
   })
 })
 
-// ─── Move into Codeg ──────────────────────────────────────────────────
+// ─── Move into YuOrbit ──────────────────────────────────────────────────
 
 describe("SkillsSection — move into Codeg management", () => {
   it("says what will happen, then that the agent sees it through Codeg's link", async () => {
@@ -1003,7 +1003,7 @@ describe("SkillsSection — move into Codeg management", () => {
     )
     await waitFor(() =>
       expect(screen.getByRole("dialog").textContent).toContain(
-        "Moved. It is a custom skill now, and Claude Code sees it through Codeg's link."
+        "Moved. It is a custom skill now, and Claude Code sees it through YuOrbit's link."
       )
     )
     expect(callsOf("skills_adopt")[0].args).toEqual({
@@ -1462,7 +1462,7 @@ describe("SkillsSection — new skills for an agent that shares its folder", () 
     await userEvent.click(item)
     const dialog = await screen.findByRole("dialog")
     expect(dialog.textContent).toContain(
-      "Once it is saved, Codeg turns it on for custom:only-shared"
+      "Once it is saved, YuOrbit turns it on for custom:only-shared"
     )
     await userEvent.type(
       within(dialog).getByRole("textbox", { name: m.editor.id }),
@@ -1564,7 +1564,7 @@ describe("SkillsSection — store problems", () => {
     expect(store.textContent).toContain("expected value at line 1")
     const article = await openSkill("Writing plans")
     expect(article.textContent).toContain(
-      "Codeg could not read the Experts pack's records"
+      "YuOrbit could not read the Experts pack's records"
     )
     // The pack's name is the message's, not a detail under it.
     expect(within(article).queryByText("experts")).toBeNull()
@@ -1584,7 +1584,7 @@ describe("SkillsSection — delete", () => {
     )
     const dialog = await screen.findByRole("dialog")
     expect(dialog.textContent).toContain(
-      "Codeg turns it off for every agent and deletes it from its store."
+      "YuOrbit turns it off for every agent and deletes it from its store."
     )
     expect(dialog.textContent).toContain("Agents that lose it: Claude Code.")
     expect(dialog.textContent).toContain(`${STORE}/my-flow`)
@@ -2216,7 +2216,7 @@ describe("SkillsSection — an older Codeg", () => {
       },
       m.errors.unsupportedWeb,
     ],
-  ])("says which Codeg to update on %s", async (_host, arrange, message) => {
+  ])("says which YuOrbit to update on %s", async (_host, arrange, message) => {
     arrange()
     setup(usualHost())
     engine.answer.skills_inventory = () => {
@@ -2282,7 +2282,7 @@ describe("SkillsSection — codes and states a newer Codeg may send", () => {
       "[role=alert]"
     )!
     expect(notice.textContent).toContain(
-      "This Codeg reported brand_new_code, which this page does not know."
+      "This YuOrbit reported brand_new_code, which this page does not know."
     )
     expect(notice.textContent).toContain("whatever it is")
   })

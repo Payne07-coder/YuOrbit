@@ -1,5 +1,5 @@
 /**
- * The SRN entry in Codeg Web: this browser's session on the server, through
+ * The SRN entry in YuOrbit Web: this browser's session on the server, through
  * `/api/account/srn*` (`w2-api.md`), and the result of a sign-in brought back
  * in the address.
  */
@@ -724,7 +724,7 @@ describe("Codeg Web — account answers are never the instance's login", () => {
     [
       502,
       problem("clientRejected", "client_rejected"),
-      "SRN does not recognise this Codeg client, or has turned it off.",
+      "SRN does not recognise this YuOrbit client, or has turned it off.",
     ],
     [
       503,
@@ -813,7 +813,7 @@ describe("Codeg Web — the result a sign-in comes back with", () => {
     mount()
     await settle()
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "SRN asked Codeg to wait before trying again."
+      "SRN asked YuOrbit to wait before trying again."
     )
   })
 

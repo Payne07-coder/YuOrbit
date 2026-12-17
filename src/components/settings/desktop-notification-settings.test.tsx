@@ -273,7 +273,7 @@ describe("the permission card", () => {
 
     await waitFor(() =>
       expect(sendTest).toHaveBeenCalledWith(
-        "Codeg",
+        "YuOrbit",
         "Desktop notifications are working."
       )
     )
@@ -298,7 +298,7 @@ describe("the delivering identity", () => {
   it("warns when delivery has fallen back to another app", async () => {
     // The failure this row exists for: a build that could not claim its own
     // identifier posts as Terminal, so every switch the user can see under
-    // "codeg" in System Settings governs nothing at all.
+    // "YuOrbit" in System Settings governs nothing at all.
     permission.mockReturnValue("managed_by_os")
     identity.mockResolvedValue({
       bundleId: "com.apple.Terminal",

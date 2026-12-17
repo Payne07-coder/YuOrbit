@@ -38,7 +38,7 @@ vi.mock("@/lib/transport", () => ({
       return () => runtime.listeners.delete(event)
     },
   }),
-  // A remote workspace window's transport: the remote Codeg, which is not
+  // A remote workspace window's transport: the remote YuOrbit, which is not
   // this computer and has no account commands.
   getTransport: () => ({
     call: async (command: string) => {
@@ -772,7 +772,7 @@ describe("StatusBarSrn — commands", () => {
     fireEvent.click(screen.getByRole("menuitem", { name: "Sign in to SRN" }))
     await settle()
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "SRN asked Codeg to wait 42 s before trying again."
+      "SRN asked YuOrbit to wait 42 s before trying again."
     )
     // Still the one row.
     expect(layout().slice(-2)).toEqual(["—", "Sign in to SRN"])
@@ -830,7 +830,7 @@ describe("StatusBarSrn — commands", () => {
         .getAllByRole("alert")
         .some((alert) =>
           alert.textContent?.includes(
-            "SRN asked Codeg to wait 30 s before trying again."
+            "SRN asked YuOrbit to wait 30 s before trying again."
           )
         )
     ).toBe(true)

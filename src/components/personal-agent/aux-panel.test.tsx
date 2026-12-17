@@ -1225,7 +1225,7 @@ describe("the activity", () => {
     // close.
     const pr = row("Ship the notes")
     expect(pr.querySelector("[data-pa-task-pr]")?.textContent).toBe(
-      "PR opened · codeg is not watching it"
+      "PR opened · YuOrbit is not watching it"
     )
     expect(inMenu(pr).queryByRole("button", { name: "Stop" })).toBeNull()
     fireEvent.click(onRow(pr).getByRole("button", { name: "Merged" }))
@@ -1790,7 +1790,7 @@ describe("the stats tab's status", () => {
     expect(writeText).toHaveBeenCalledWith("/data/personal-agent")
     expect(await screen.findByRole("button", { name: "Copied" })).toBeTruthy()
     // Its context, a card of its own: the reading in its head, the meter
-    // marked where codeg compacts it.
+    // marked where YuOrbit compacts it.
     const context = document.querySelector<HTMLElement>("[data-pa-context]")!
     expect(context).not.toBe(card)
     expect(

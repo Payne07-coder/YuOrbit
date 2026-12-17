@@ -760,14 +760,14 @@ describe("MCP — what can be edited", () => {
   it("offers Edit only for a definition some agent that holds it can change", async () => {
     const user = userEvent.setup()
     render(<Harness />)
-    // GitHub: Claude Code's definition, and OpenClaw's, which Codeg only
+    // GitHub: Claude Code's definition, and OpenClaw's, which YuOrbit only
     // lists.
     const detail = await openServer(user, "github")
     expect(within(detail).getByRole("button", { name: "Edit A" })).toBeEnabled()
     const editB = within(detail).getByRole("button", { name: "Edit B" })
     expect(editB).toBeDisabled()
     expect(editB).toHaveAccessibleDescription(
-      "Codeg cannot change this definition in any of the agents that have it; each agent below says why."
+      "YuOrbit cannot change this definition in any of the agents that have it; each agent below says why."
     )
   })
 
@@ -786,10 +786,12 @@ describe("MCP — what can be edited", () => {
       within(detail).getByRole("button", { name: "Rename" })
     ).toBeDisabled()
     expect(detail).toHaveTextContent(
-      "Codeg cannot change this server in any of the agents that have it"
+      "YuOrbit cannot change this server in any of the agents that have it"
     )
     // Said once, in the header, not again on the definition.
-    expect(detail).not.toHaveTextContent("Codeg cannot change this definition")
+    expect(detail).not.toHaveTextContent(
+      "YuOrbit cannot change this definition"
+    )
   })
 })
 
@@ -904,7 +906,7 @@ describe("MCP — a new server", () => {
     await user.clear(name)
     await user.type(name, "codeg-mcp")
     expect(editor).toHaveTextContent(
-      "codeg-mcp is the name of Codeg's built-in server."
+      "codeg-mcp is the name of YuOrbit's built-in server."
     )
     await user.click(
       within(editor).getByRole("button", { name: "Review changes" })
@@ -1114,7 +1116,7 @@ describe("MCP — what will be written", () => {
       "Fields only the other kind of server uses were removed: cwd, env_vars."
     )
     expect(editor).toHaveTextContent(
-      "Codeg could not change the file in place."
+      "YuOrbit could not change the file in place."
     )
     expect(editor).toHaveTextContent("bad comment")
     expect(within(editor).getByRole("button", { name: "Save" })).toBeDisabled()
@@ -1322,7 +1324,7 @@ describe("MCP — remove and rename", () => {
       within(detail).getByRole("switch", { name: "Claude Code" })
     ).toBeDisabled()
     expect(detail).toHaveTextContent(
-      "env.TOKEN appears twice in this entry. Codeg does not change it until the file is fixed by hand."
+      "env.TOKEN appears twice in this entry. YuOrbit does not change it until the file is fixed by hand."
     )
     // The other entry of the same file is untouched by it.
     const other = await openServer(user, "fine")
@@ -1354,7 +1356,7 @@ describe("MCP — remove and rename", () => {
         within(detail).getByRole("button", { name: "Rename" })
       ).toBeDisabled()
       expect(detail).toHaveTextContent(
-        "This name appears twice in the file. Codeg does not change it until the file is fixed by hand."
+        "This name appears twice in the file. YuOrbit does not change it until the file is fixed by hand."
       )
       // Both entries are in the agent's own list.
       await user.click(screen.getByRole("radio", { name: "Agents" }))
@@ -1391,7 +1393,7 @@ describe("MCP — remove and rename", () => {
     expect(
       within(detail).getByRole("button", { name: "Rename" })
     ).toBeDisabled()
-    expect(detail).toHaveTextContent("is the name of Codeg's built-in server")
+    expect(detail).toHaveTextContent("is the name of YuOrbit's built-in server")
   })
 })
 
@@ -1544,7 +1546,7 @@ describe("MCP — paste", () => {
     )
     await user.click(within(paste).getByRole("button", { name: "Read it" }))
     expect(await within(paste).findByRole("alert")).toHaveTextContent(
-      "Codeg found no MCP servers in this text."
+      "YuOrbit found no MCP servers in this text."
     )
   })
 })
@@ -1693,16 +1695,16 @@ describe("MCP — reading the configuration", () => {
     [
       null,
       true,
-      "This Codeg is too old for the MCP section. Update it to manage MCP servers here.",
+      "This YuOrbit is too old for the MCP section. Update it to manage MCP servers here.",
     ],
     [
       { connection: { name: "box", base_url: "https://10.0.0.5:3080" } },
       true,
-      "The Codeg on the remote host is too old for the MCP section.",
+      "The YuOrbit on the remote host is too old for the MCP section.",
     ],
-    [null, false, "The Codeg server is too old for the MCP section."],
+    [null, false, "The YuOrbit server is too old for the MCP section."],
   ])(
-    "says which Codeg is too old (remote %#)",
+    "says which YuOrbit is too old (remote %#)",
     async (remote, desktop, message) => {
       mocks.remote = remote
       mocks.desktop = desktop
@@ -1733,7 +1735,7 @@ describe("MCP — reading the configuration", () => {
     render(<Harness />)
     const detail = await openServer(user, "odd")
     expect(detail).toHaveTextContent(
-      "A problem this Codeg does not know: weird_new_code."
+      "A problem this YuOrbit does not know: weird_new_code."
     )
     expect(agentRow(detail, "future_agent")).toHaveTextContent("Unknown agent")
     expect(
@@ -1764,7 +1766,7 @@ describe("MCP — by agent", () => {
     const page = await screen.findByRole("article")
     expect(page).toHaveTextContent("/home/u/.claude_code/config.json")
     expect(page).toHaveTextContent(
-      "Codeg sends the servers that are on to the agent when a session starts."
+      "YuOrbit sends the servers that are on to the agent when a session starts."
     )
     expect(page).toHaveTextContent("did not declare SSE")
     // The SSE server is on, and skipped in its sessions.

@@ -37,6 +37,8 @@ const DEVICE_LOCAL = new Set([
   appearanceScript.STORAGE_KEY_EXTENSION_THEME,
   appearanceScript.STORAGE_KEY_EXTENSION_THEME_CACHE,
   appearanceScript.STORAGE_KEY_TERMINAL_COLORS,
+  // YuOrbit's ambient backdrop preset stays per-device.
+  appearanceScript.STORAGE_KEY_YUORBIT_BACKDROP,
 ])
 
 beforeEach(() => {

@@ -463,7 +463,7 @@ describe("what codeg does on a PR by itself (3.1)", () => {
     )
     expect(
       screen.getByText(
-        "codeg didn't merge it by itself: its acceptance has not passed"
+        "YuOrbit didn't merge it by itself: its acceptance has not passed"
       )
     ).toBeInTheDocument()
   })
@@ -514,7 +514,7 @@ describe("the PR ladder", () => {
     ).toBeInTheDocument()
     cleanup()
     wrap(<TaskStrip d={dispatch({ ladder: "pr_open", task: facts(null) })} />)
-    expect(screen.getByText("codeg is not watching it")).toBeInTheDocument()
+    expect(screen.getByText("YuOrbit is not watching it")).toBeInTheDocument()
   })
 
   it("puts the work to merge first on the roster, then a red one, then the checks", () => {

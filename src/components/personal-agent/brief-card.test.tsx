@@ -1,5 +1,5 @@
 /**
- * The morning brief codeg wrote itself (6.4): its parts from the materials,
+ * The morning brief YuOrbit wrote itself (6.4): its parts from the materials,
  * each row opening what it is about.
  */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
@@ -93,7 +93,7 @@ function material(patch: Partial<BriefMaterial> = {}): BriefMaterial {
     yesterday: {
       date: "2026-11-12",
       total: 5,
-      by_project: [["codeg", 3]],
+      by_project: [["YuOrbit", 3]],
       by_agent: [["codex", 5]],
     },
     hours: null,
@@ -161,7 +161,7 @@ describe("the brief codeg wrote itself", () => {
     expect(self.firstElementChild?.textContent).toContain("Morning brief")
     expect(
       screen.getByText(
-        "codeg wrote this from its records — the assistant couldn't write it."
+        "YuOrbit wrote this from its records — the assistant couldn't write it."
       )
     ).toBeTruthy()
     expect(screen.getByText("Needs you")).toBeTruthy()
@@ -186,7 +186,7 @@ describe("the brief codeg wrote itself", () => {
     expect(
       container.querySelector("[data-pa-brief-loose='item'] svg")
     ).toBeTruthy()
-    expect(screen.getByText("5 sessions · codeg 3")).toBeTruthy()
+    expect(screen.getByText("5 sessions · YuOrbit 3")).toBeTruthy()
     expect(container.querySelector("[data-pa-brief-part='night']")).toBe(null)
   })
 
@@ -369,7 +369,7 @@ describe("the brief codeg wrote itself", () => {
     ).toContain("the week before 20 min")
     expect(
       container.querySelector("[data-pa-week-line='lowered']")?.textContent
-    ).toBe("codeg lowered: idle")
+    ).toBe("YuOrbit lowered: idle")
     expect(container.querySelector("[data-pa-week-line='reminders']")).toBe(
       null
     )

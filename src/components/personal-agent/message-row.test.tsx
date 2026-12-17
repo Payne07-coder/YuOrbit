@@ -1190,7 +1190,7 @@ describe("the bubbles", () => {
     const { container } = draw(<ReplyBubble item={item} />)
     const bubble = container.querySelector("[data-bubble]")!
     expect(bubble.firstElementChild?.textContent).toBe(
-      "This reply did not finish: codeg restarted"
+      "This reply did not finish: YuOrbit restarted"
     )
   })
 
@@ -1601,9 +1601,11 @@ describe("the bubbles", () => {
         "event"
       ) as Extract<MessageItem, { kind: "event" }>
     const { container } = draw(
-      <EventCard item={card(13, { note: "codeg restarted", cause: "boot" })} />
+      <EventCard
+        item={card(13, { note: "YuOrbit restarted", cause: "boot" })}
+      />
     )
-    expect(container.textContent).toContain("codeg restarted")
+    expect(container.textContent).toContain("YuOrbit restarted")
     cleanup()
     const zh = render(
       <NextIntlClientProvider locale="zh-CN" messages={zhMessages}>

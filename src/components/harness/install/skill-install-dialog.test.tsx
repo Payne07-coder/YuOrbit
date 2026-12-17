@@ -268,7 +268,7 @@ describe("Skill install dialog — what it shows", () => {
     expect(dialog()).toHaveTextContent(
       "pdf is taken, so it is installed as pdf-anthropics. Taken by:"
     )
-    expect(dialog()).toHaveTextContent("your custom skill in Codeg's store")
+    expect(dialog()).toHaveTextContent("your custom skill in YuOrbit's store")
     expect(dialog()).toHaveTextContent(
       "something in the skills folder of Codex"
     )
@@ -294,7 +294,7 @@ describe("Skill install dialog — what it shows", () => {
     expect(keep).not.toBeChecked()
     expect(dialog()).toHaveTextContent("Bash(python:*)")
     expect(dialog()).toHaveTextContent(
-      "Off: Codeg removes this line from SKILL.md"
+      "Off: YuOrbit removes this line from SKILL.md"
     )
     await user.click(button("Install"))
     await screen.findByText("Installed.")
@@ -583,7 +583,7 @@ describe("Skill install dialog — confirming", () => {
     await user.click(button("Install"))
     expect(
       await screen.findByText(
-        "The package is not what SRN Harness lists, so nothing was installed; Codeg's store is as it was."
+        "The package is not what SRN Harness lists, so nothing was installed; YuOrbit's store is as it was."
       )
     ).toBeInTheDocument()
     expect(dialog()).toHaveTextContent(
@@ -614,7 +614,7 @@ describe("Skill install dialog — confirming", () => {
     await ready()
     await user.click(button("Install"))
     expect(
-      await screen.findByText("Codeg did not install it, and wrote nothing:")
+      await screen.findByText("YuOrbit did not install it, and wrote nothing:")
     ).toBeInTheDocument()
     expect(dialog()).toHaveTextContent(
       "pdf is taken: another skill from SRN Harness (acme/pdf)"
@@ -769,7 +769,7 @@ describe("Skill install dialog — an update", () => {
     expect(dialog()).toHaveTextContent("SKILL.md")
     expect(dialog()).toHaveTextContent("notes.md")
     expect(dialog()).toHaveTextContent(
-      "kept in Codeg's backups (.user-backups), never deleted"
+      "kept in YuOrbit's backups (.user-backups), never deleted"
     )
     expect(
       await screen.findByText(
@@ -823,7 +823,7 @@ describe("Skill uninstall dialog", () => {
     expect(dialog()).toHaveTextContent("/home/u/.claude_code/skills/pdf")
     expect(dialog()).toHaveTextContent("Stop seeing it:")
     expect(dialog()).toHaveTextContent(
-      "Its folder is kept in Codeg's backups (.user-backups), with your changes."
+      "Its folder is kept in YuOrbit's backups (.user-backups), with your changes."
     )
     expect(callsOf("harness_skill_uninstall")).toEqual([
       { itemId: "item-pdf", preflight: true, ack: null },
@@ -923,7 +923,7 @@ describe("Skill install dialog — an older Codeg", () => {
     await openDialog()
     expect(
       await screen.findByText(
-        "This Codeg is too old to install from SRN Harness. Update it."
+        "This YuOrbit is too old to install from SRN Harness. Update it."
       )
     ).toBeInTheDocument()
     expect(

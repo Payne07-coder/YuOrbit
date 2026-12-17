@@ -225,7 +225,7 @@ describe("StatusBarComputer", () => {
     expect(api.computerOpenPermissionSettings).not.toHaveBeenCalled()
   })
 
-  /** codeg holding a permission itself is said — and nothing is held back
+  /** YuOrbit holding a permission itself is said — and nothing is held back
    * over it: agents' shells have that permission whatever computer use
    * does. */
   it("tells, and only tells, when codeg itself holds a permission", async () => {
@@ -240,7 +240,7 @@ describe("StatusBarComputer", () => {
     )
     mount()
     fireEvent.click(await screen.findByRole("button", { name: "Computer use" }))
-    await screen.findByText(/codeg itself has Accessibility/)
+    await screen.findByText(/YuOrbit itself has Accessibility/)
     expect(
       screen.getByRole("button", { name: "Share a window…" })
     ).toBeEnabled()

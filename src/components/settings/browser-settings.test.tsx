@@ -499,7 +499,7 @@ describe("BrowserSettings", () => {
     expect(
       await screen.findByText("Using http://127.0.0.1:7890")
     ).toBeInTheDocument()
-    expect(screen.queryByText(/Restart codeg/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Restart YuOrbit/)).not.toBeInTheDocument()
   })
 
   it("explains when the proxy needs a restart or is not usable", async () => {
@@ -507,14 +507,14 @@ describe("BrowserSettings", () => {
       capabilitiesWith({
         url: "socks5://10.0.0.1:1080",
         applies: "restart",
-        reason: "restart codeg for browser tabs to use the new proxy",
+        reason: "restart YuOrbit for browser tabs to use the new proxy",
       })
     )
     const { unmount } = await renderSection()
     expect(
       await screen.findByText("Using socks5://10.0.0.1:1080")
     ).toBeInTheDocument()
-    expect(screen.getByText(/Restart codeg/)).toBeInTheDocument()
+    expect(screen.getByText(/Restart YuOrbit/)).toBeInTheDocument()
     unmount()
 
     mocks.browserCapabilitiesNow.mockResolvedValue(
