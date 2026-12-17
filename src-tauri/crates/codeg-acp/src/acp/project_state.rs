@@ -430,7 +430,7 @@ fn push_path(raw: &str, working_dir: Option<&Path>, out: &mut BTreeSet<PathBuf>)
     let raw = stripped.replace('/', std::path::MAIN_SEPARATOR_STR);
     let raw = normalize_windows_drive_path(&raw);
     let path = Path::new(&raw);
-    let absolute = if path.is_absolute() {
+    let absolute = if path.is_absolute() || is_windows_drive_path(&raw) {
         path.to_path_buf()
     } else if let Some(base) = working_dir {
         base.join(path)
@@ -440,20 +440,25 @@ fn push_path(raw: &str, working_dir: Option<&Path>, out: &mut BTreeSet<PathBuf>)
     out.insert(absolute);
 }
 
+fn is_windows_drive_path(path: &str) -> bool {
+    let bytes = path.as_bytes();
+    bytes.len() >= 3
+        && bytes[0].is_ascii_alphabetic()
+        && bytes[1] == b':'
+        && matches!(bytes[2], b'\\' | b'/')
+}
+
 // Some ACP agents report the same path as `D:\repo\file` in one tool field
 // and `/D:/repo/file` or `D:\D:\repo\file` in another. Treat all spellings
 // as one absolute Windows path instead of joining it onto the working dir.
 fn normalize_windows_drive_path(raw: &str) -> String {
     let mut current = raw.to_string();
-    let trimmed = current.trim_start_matches('\\');
-    let trimmed_bytes = trimmed.as_bytes();
-    if trimmed.len() != current.len()
-        && trimmed_bytes.len() >= 3
-        && trimmed_bytes[0].is_ascii_alphabetic()
-        && trimmed_bytes[1] == b':'
-        && trimmed_bytes[2] == b'\\'
-    {
+    let trimmed = current.trim_start_matches(['\\', '/']);
+    if trimmed.len() != current.len() && is_windows_drive_path(trimmed) {
         current = trimmed.to_string();
+    }
+    if is_windows_drive_path(&current) {
+        current = current.replace('/', "\\");
     }
     loop {
         let bytes = current.as_bytes();

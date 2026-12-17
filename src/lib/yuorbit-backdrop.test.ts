@@ -28,9 +28,9 @@ describe("yuorbit-backdrop", () => {
     setYuOrbitBackdrop("aurora")
 
     expect(localStorage.getItem(STORAGE_KEY_YUORBIT_BACKDROP)).toBe("aurora")
-    expect(
-      document.documentElement.getAttribute("data-yuorbit-backdrop")
-    ).toBe("aurora")
+    expect(document.documentElement.getAttribute("data-yuorbit-backdrop")).toBe(
+      "aurora"
+    )
     expect(listener).toHaveBeenCalledTimes(1)
 
     window.removeEventListener(YUORBIT_BACKDROP_EVENT, listener)

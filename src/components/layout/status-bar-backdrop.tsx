@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import { Grid3x3, Orbit, Sparkles } from "lucide-react"
 import {
   YUORBIT_BACKDROP_LABELS,
@@ -9,29 +9,46 @@ import {
 } from "@/lib/yuorbit-backdrop"
 import { cn } from "@/lib/utils"
 
+function subscribeNoop() {
+  return () => {}
+}
+
+function getClientIsZh(): boolean {
+  if (typeof document === "undefined") return false
+  const lang = (
+    document.documentElement.lang ||
+    navigator.language ||
+    ""
+  ).toLowerCase()
+  return lang.startsWith("zh")
+}
+
 function BackdropIcon({ preset }: { preset: YuOrbitBackdropPreset }) {
   switch (preset) {
     case "orbit":
-      return <Orbit aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
+      return (
+        <Orbit aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
+      )
     case "grid":
-      return <Grid3x3 aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
+      return (
+        <Grid3x3
+          aria-hidden="true"
+          className="size-3.5 shrink-0 text-primary"
+        />
+      )
     case "aurora":
-      return <Sparkles aria-hidden="true" className="size-3.5 shrink-0 text-primary" />
+      return (
+        <Sparkles
+          aria-hidden="true"
+          className="size-3.5 shrink-0 text-primary"
+        />
+      )
   }
 }
 
 export function StatusBarBackdrop({ compact = false }: { compact?: boolean }) {
   const { preset, cyclePreset } = useYuOrbitBackdrop()
-  const [isZh, setIsZh] = useState(false)
-
-  useEffect(() => {
-    const lang = (
-      document.documentElement.lang ||
-      navigator.language ||
-      ""
-    ).toLowerCase()
-    setIsZh(lang.startsWith("zh"))
-  }, [])
+  const isZh = useSyncExternalStore(subscribeNoop, getClientIsZh, () => false)
 
   const label = YUORBIT_BACKDROP_LABELS[preset][isZh ? "zh" : "en"]
   const title = isZh

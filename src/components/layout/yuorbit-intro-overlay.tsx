@@ -132,14 +132,17 @@ export function YuOrbitIntroOverlay() {
   useEffect(() => {
     let alreadyPlayed = false
     try {
-      alreadyPlayed =
-        sessionStorage.getItem(YUORBIT_INTRO_STORAGE_KEY) === "1"
+      alreadyPlayed = sessionStorage.getItem(YUORBIT_INTRO_STORAGE_KEY) === "1"
     } catch {
       alreadyPlayed = false
     }
 
+    let initialFrame: number | null = null
     if (!alreadyPlayed) {
-      startIntro()
+      initialFrame = window.requestAnimationFrame(() => {
+        initialFrame = null
+        startIntro()
+      })
     }
 
     const handleReplay = () => {
@@ -148,6 +151,9 @@ export function YuOrbitIntroOverlay() {
     window.addEventListener(YUORBIT_INTRO_REPLAY_EVENT, handleReplay)
 
     return () => {
+      if (initialFrame !== null) {
+        window.cancelAnimationFrame(initialFrame)
+      }
       window.removeEventListener(YUORBIT_INTRO_REPLAY_EVENT, handleReplay)
       clearTimers()
     }

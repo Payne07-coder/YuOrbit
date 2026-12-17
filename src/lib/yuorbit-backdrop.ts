@@ -78,10 +78,7 @@ function subscribeYuOrbitBackdrop(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {}
   const onCustom = () => callback()
   const onStorage = (event: StorageEvent) => {
-    if (
-      event.key === null ||
-      event.key === STORAGE_KEY_YUORBIT_BACKDROP
-    ) {
+    if (event.key === null || event.key === STORAGE_KEY_YUORBIT_BACKDROP) {
       callback()
     }
   }

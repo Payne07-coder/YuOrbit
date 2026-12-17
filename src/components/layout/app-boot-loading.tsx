@@ -65,7 +65,8 @@ function MiniSingularityMark() {
 export function AppBootLoading() {
   const nextPathname = usePathname()
   const pathname =
-    nextPathname ?? (typeof window !== "undefined" ? window.location.pathname : "")
+    nextPathname ??
+    (typeof window !== "undefined" ? window.location.pathname : "")
 
   if (pathname && isTransparentRoute(pathname)) {
     return null

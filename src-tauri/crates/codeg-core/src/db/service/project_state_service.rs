@@ -688,7 +688,7 @@ mod tests {
         let changed = child.join("src").join("main.rs");
 
         assert_eq!(
-            resolve_project_for_path(&changed, Some(&workspace), &[workspace.clone()]),
+            resolve_project_for_path(&changed, Some(&workspace), std::slice::from_ref(&workspace)),
             workspace
         );
         assert_eq!(

@@ -341,26 +341,26 @@ describe("APPEARANCE_INIT_SCRIPT — chat area", () => {
 describe("APPEARANCE_INIT_SCRIPT — yuorbit backdrop", () => {
   it("defaults data-yuorbit-backdrop to orbit and restores stored presets", () => {
     runInitScript()
-    expect(
-      document.documentElement.getAttribute("data-yuorbit-backdrop")
-    ).toBe("orbit")
+    expect(document.documentElement.getAttribute("data-yuorbit-backdrop")).toBe(
+      "orbit"
+    )
 
     localStorage.setItem(STORAGE_KEY_YUORBIT_BACKDROP, "grid")
     runInitScript()
-    expect(
-      document.documentElement.getAttribute("data-yuorbit-backdrop")
-    ).toBe("grid")
+    expect(document.documentElement.getAttribute("data-yuorbit-backdrop")).toBe(
+      "grid"
+    )
 
     localStorage.setItem(STORAGE_KEY_YUORBIT_BACKDROP, "aurora")
     runInitScript()
-    expect(
-      document.documentElement.getAttribute("data-yuorbit-backdrop")
-    ).toBe("aurora")
+    expect(document.documentElement.getAttribute("data-yuorbit-backdrop")).toBe(
+      "aurora"
+    )
 
     localStorage.setItem(STORAGE_KEY_YUORBIT_BACKDROP, "invalid")
     runInitScript()
-    expect(
-      document.documentElement.getAttribute("data-yuorbit-backdrop")
-    ).toBe("orbit")
+    expect(document.documentElement.getAttribute("data-yuorbit-backdrop")).toBe(
+      "orbit"
+    )
   })
 })
